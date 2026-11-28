@@ -1,0 +1,250 @@
+{
+ "end": 58.65,
+ "voice": [
+  {
+   "id": "l01",
+   "t0": 0.15,
+   "t1": 4.073,
+   "text": "Langganan cuma lima puluh ribuan sebulan, kok setahun habis tiga juta?",
+   "sub": "Langganan cuma Rp50 ribuan sebulan, kok setahun habis Rp3 juta?"
+  },
+  {
+   "id": "l02",
+   "t0": 4.323,
+   "t1": 6.549,
+   "text": "Ini kasus uang bocor dari langganan.",
+   "sub": "Ini kasus uang bocor dari langganan."
+  },
+  {
+   "id": "l03",
+   "t0": 6.899,
+   "t1": 10.364,
+   "text": "Di layar biasa: lima aplikasi, rata-rata lima puluh ribu. Wajar.",
+   "sub": "Di layar biasa: 5 aplikasi, rata-rata Rp50 ribu. Wajar."
+  },
+  {
+   "id": "l04",
+   "t0": 10.614,
+   "t1": 13.938,
+   "text": "Di kamera panas: tiga titik bocor. Yang terakhir paling licik.",
+   "sub": "Di kamera panas: 3 titik bocor. Yang terakhir paling licik."
+  },
+  {
+   "id": "l05",
+   "t0": 14.388,
+   "t1": 18.021,
+   "text": "Bocor satu: streaming film enam puluh lima ribu, cuma ditonton dua kali.",
+   "sub": "Bocor 1: streaming film Rp65 ribu, cuma ditonton 2 kali."
+  },
+  {
+   "id": "l06",
+   "t0": 18.171,
+   "t1": 20.291,
+   "text": "Sekali nonton: tiga puluh dua ribu lima ratus.",
+   "sub": "Sekali nonton: Rp32.500."
+  },
+  {
+   "id": "l07",
+   "t0": 20.791,
+   "t1": 25.799,
+   "text": "Bocor dua: dobel. Dua penyimpanan awan, fungsinya sama. Tiga puluh ribu sia-sia.",
+   "sub": "Bocor 2: dobel. 2 penyimpanan awan, fungsinya sama. Rp30 ribu sia-sia."
+  },
+  {
+   "id": "l08",
+   "t0": 26.299,
+   "t1": 32.889,
+   "text": "Bocor tiga, paling licik: trial gratis tujuh hari. Lupa cancel, ditagih tujuh puluh ribu. Dipakai? Nol kali.",
+   "sub": "Bocor 3, paling licik: trial gratis 7 hari. Lupa cancel, ditagih Rp70 ribu. Dipakai? 0 kali."
+  },
+  {
+   "id": "l09",
+   "t0": 33.339,
+   "t1": 37.262,
+   "text": "Total bocor: seratus enam puluh lima ribu sebulan. Setahun, hampir dua juta.",
+   "sub": "Total bocor: Rp165 ribu sebulan. Setahun, hampir Rp2 juta."
+  },
+  {
+   "id": "l10",
+   "t0": 38.362,
+   "t1": 41.699,
+   "text": "Kesimpulan: yang mahal bukan harganya, tapi yang nggak dipakai.",
+   "sub": "Kesimpulan: yang mahal bukan harganya, tapi yang nggak dipakai."
+  },
+  {
+   "id": "l11",
+   "t0": 42.149,
+   "t1": 45.798,
+   "text": "Matikan tiga titik tadi: dari dua ratus lima puluh ribu, jadi delapan puluh lima ribu.",
+   "sub": "Matikan 3 titik tadi: dari Rp250 ribu, jadi Rp85 ribu."
+  },
+  {
+   "id": "l12",
+   "t0": 46.398,
+   "t1": 51.313,
+   "text": "Rumusnya: harga dibagi berapa kali dipakai. Lebih dari sepuluh ribu sekali pakai? Pertimbangkan cancel.",
+   "sub": "Rumusnya: harga ÷ berapa kali dipakai. Lebih dari Rp10 ribu sekali pakai? Pertimbangkan cancel."
+  },
+  {
+   "id": "l13",
+   "t0": 52.063,
+   "t1": 54.675,
+   "text": "Simpan, dan tulis di komen: kamu bocor nomor berapa?",
+   "sub": "Simpan, dan tulis di komen: kamu bocor nomor berapa?"
+  },
+  {
+   "id": "l14",
+   "t0": 54.925,
+   "t1": 56.25,
+   "text": "Kirim ke temanmu yang langganannya numpuk!",
+   "sub": "Kirim ke temanmu yang langganannya numpuk!"
+  }
+ ],
+ "cues": [
+  {
+   "t0": 0.15,
+   "t1": 2.309,
+   "text": "Langganan cuma Rp50 ribuan sebulan,"
+  },
+  {
+   "t0": 2.329,
+   "t1": 4.303,
+   "text": "kok setahun habis Rp3 juta?"
+  },
+  {
+   "t0": 4.323,
+   "t1": 6.879,
+   "text": "Ini kasus uang bocor dari langganan."
+  },
+  {
+   "t0": 6.899,
+   "t1": 7.717,
+   "text": "Di layar biasa:"
+  },
+  {
+   "t0": 7.737,
+   "t1": 10.594,
+   "text": "5 aplikasi, rata-rata Rp50 ribu. Wajar."
+  },
+  {
+   "t0": 10.614,
+   "t1": 12.422,
+   "text": "Di kamera panas: 3 titik bocor."
+  },
+  {
+   "t0": 12.442,
+   "t1": 14.288,
+   "text": "Yang terakhir paling licik."
+  },
+  {
+   "t0": 14.388,
+   "t1": 14.931,
+   "text": "Bocor 1:"
+  },
+  {
+   "t0": 14.951,
+   "t1": 18.151,
+   "text": "streaming film Rp65 ribu, cuma ditonton 2 kali."
+  },
+  {
+   "t0": 18.171,
+   "t1": 20.641,
+   "text": "Sekali nonton: Rp32.500."
+  },
+  {
+   "t0": 20.791,
+   "t1": 21.812,
+   "text": "Bocor 2: dobel."
+  },
+  {
+   "t0": 21.832,
+   "t1": 24.218,
+   "text": "2 penyimpanan awan, fungsinya sama."
+  },
+  {
+   "t0": 24.238,
+   "t1": 26.149,
+   "text": "Rp30 ribu sia-sia."
+  },
+  {
+   "t0": 26.299,
+   "t1": 27.863,
+   "text": "Bocor 3, paling licik:"
+  },
+  {
+   "t0": 27.883,
+   "t1": 29.384,
+   "text": "trial gratis 7 hari."
+  },
+  {
+   "t0": 29.404,
+   "t1": 32.299,
+   "text": "Lupa cancel, ditagih Rp70 ribu. Dipakai?"
+  },
+  {
+   "t0": 32.319,
+   "t1": 33.319,
+   "text": "0 kali."
+  },
+  {
+   "t0": 33.339,
+   "t1": 35.917,
+   "text": "Total bocor: Rp165 ribu sebulan."
+  },
+  {
+   "t0": 35.937,
+   "t1": 37.612,
+   "text": "Setahun, hampir Rp2 juta."
+  },
+  {
+   "t0": 38.362,
+   "t1": 40.333,
+   "text": "Kesimpulan: yang mahal bukan harganya,"
+  },
+  {
+   "t0": 40.353,
+   "t1": 42.049,
+   "text": "tapi yang nggak dipakai."
+  },
+  {
+   "t0": 42.149,
+   "t1": 43.159,
+   "text": "Matikan 3 titik tadi:"
+  },
+  {
+   "t0": 43.179,
+   "t1": 46.148,
+   "text": "dari Rp250 ribu, jadi Rp85 ribu."
+  },
+  {
+   "t0": 46.398,
+   "t1": 48.442,
+   "text": "Rumusnya: harga ÷ berapa kali dipakai."
+  },
+  {
+   "t0": 48.462,
+   "t1": 50.261,
+   "text": "Lebih dari Rp10 ribu sekali pakai?"
+  },
+  {
+   "t0": 50.281,
+   "t1": 51.663,
+   "text": "Pertimbangkan cancel."
+  },
+  {
+   "t0": 52.063,
+   "t1": 53.426,
+   "text": "Simpan, dan tulis di komen:"
+  },
+  {
+   "t0": 53.446,
+   "t1": 54.905,
+   "text": "kamu bocor nomor berapa?"
+  },
+  {
+   "t0": 54.925,
+   "t1": 56.6,
+   "text": "Kirim ke temanmu yang langganannya numpuk!"
+  }
+ ]
+}

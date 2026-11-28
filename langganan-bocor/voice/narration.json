@@ -1,0 +1,86 @@
+[
+ {
+  "id": "l01",
+  "style": "dry, flat, slightly sarcastic, curious",
+  "text": "Langganan cuma lima puluh ribuan sebulan, kok setahun habis tiga juta?",
+  "sub": "Langganan cuma Rp50 ribuan sebulan, kok setahun habis Rp3 juta?"
+ },
+ {
+  "id": "l02",
+  "style": "flat, deadpan",
+  "text": "Ini kasus uang bocor dari langganan.",
+  "sub": "Ini kasus uang bocor dari langganan."
+ },
+ {
+  "id": "l03",
+  "style": "flat, brisk",
+  "text": "Di layar biasa: lima aplikasi, rata-rata lima puluh ribu. Wajar.",
+  "sub": "Di layar biasa: 5 aplikasi, rata-rata Rp50 ribu. Wajar."
+ },
+ {
+  "id": "l04",
+  "style": "flat, low, a little suspicious",
+  "text": "Di kamera panas: tiga titik bocor. Yang terakhir paling licik.",
+  "sub": "Di kamera panas: 3 titik bocor. Yang terakhir paling licik."
+ },
+ {
+  "id": "l05",
+  "style": "flat, brisk report",
+  "text": "Bocor satu: streaming film enam puluh lima ribu, cuma ditonton dua kali.",
+  "sub": "Bocor 1: streaming film Rp65 ribu, cuma ditonton 2 kali."
+ },
+ {
+  "id": "l06",
+  "style": "flat, firm",
+  "text": "Sekali nonton: tiga puluh dua ribu lima ratus.",
+  "sub": "Sekali nonton: Rp32.500."
+ },
+ {
+  "id": "l07",
+  "style": "flat, brisk report",
+  "text": "Bocor dua: dobel. Dua penyimpanan awan, fungsinya sama. Tiga puluh ribu sia-sia.",
+  "sub": "Bocor 2: dobel. 2 penyimpanan awan, fungsinya sama. Rp30 ribu sia-sia."
+ },
+ {
+  "id": "l08",
+  "style": "flat, dry, a little ominous",
+  "text": "Bocor tiga, paling licik: trial gratis tujuh hari. Lupa cancel, ditagih tujuh puluh ribu. Dipakai? Nol kali.",
+  "sub": "Bocor 3, paling licik: trial gratis 7 hari. Lupa cancel, ditagih Rp70 ribu. Dipakai? 0 kali."
+ },
+ {
+  "id": "l09",
+  "style": "flat, firm, slower",
+  "text": "Total bocor: seratus enam puluh lima ribu sebulan. Setahun, hampir dua juta.",
+  "sub": "Total bocor: Rp165 ribu sebulan. Setahun, hampir Rp2 juta."
+ },
+ {
+  "id": "l10",
+  "style": "slow, serious, authoritative",
+  "text": "Kesimpulan: yang mahal bukan harganya, tapi yang nggak dipakai.",
+  "sub": "Kesimpulan: yang mahal bukan harganya, tapi yang nggak dipakai."
+ },
+ {
+  "id": "l11",
+  "style": "calm, a little relieved",
+  "text": "Matikan tiga titik tadi: dari dua ratus lima puluh ribu, jadi delapan puluh lima ribu.",
+  "sub": "Matikan 3 titik tadi: dari Rp250 ribu, jadi Rp85 ribu."
+ },
+ {
+  "id": "l12",
+  "style": "calm, helpful, brisk",
+  "text": "Rumusnya: harga dibagi berapa kali dipakai. Lebih dari sepuluh ribu sekali pakai? Pertimbangkan cancel.",
+  "sub": "Rumusnya: harga ÷ berapa kali dipakai. Lebih dari Rp10 ribu sekali pakai? Pertimbangkan cancel."
+ },
+ {
+  "id": "l13",
+  "style": "warm, curious",
+  "text": "Simpan, dan tulis di komen: kamu bocor nomor berapa?",
+  "sub": "Simpan, dan tulis di komen: kamu bocor nomor berapa?"
+ },
+ {
+  "id": "l14",
+  "style": "warm, playful, inviting",
+  "text": "Kirim ke temanmu yang langganannya numpuk!",
+  "sub": "Kirim ke temanmu yang langganannya numpuk!"
+ }
+]
