@@ -64,6 +64,39 @@ Minimal satu dari:
 
 ---
 
+## 3b. Standar kualitas setiap video (patokan: Kasus #2 "Pinjam 3 Juta, Bunga 0%, Kok Nombok?")
+
+Setiap ide dan video baru wajib lolos daftar ini sebelum dikirim.
+
+**Judul pembuka (0–3 detik)**
+- [ ] Judul = pertanyaan yang bikin penasaran dan **membawa topik** (bukan potongan isi). Pola: *situasi biasa + janji manis + akibat tak terduga*, mis. "Pinjam 3 juta, bunga 0%, kok nombok?", "Belanja diskon, malah boncos?".
+- [ ] Bahasa sehari-hari yang nendang (nombok, boncos, kalap), bukan bahasa laporan.
+- [ ] Dua baris pertama sudah terbaca di **frame 0**; kata kunci/punchline menghantam ≤ 0,5 detik dengan penanda kuat (blok warna, slam, guncang).
+- [ ] Narasi baris pertama = teks judul di layar (suara, subtitle, dan teks sama persis).
+
+**Penahan penonton sampai habis**
+- [ ] Pertanyaan pembuka baru terjawab penuh menjelang akhir (± detik 40).
+- [ ] Janji terbuka di awal: "ada 3 …, yang terakhir paling …".
+- [ ] Progres yang terlihat terus: penanda 1·2·3 dan/atau penghitung angka yang naik.
+- [ ] Tiap bagian ditutup satu angka besar; ada satu momen hening sebelum vonis (✗ / stempel).
+- [ ] Tempo narasi cepat: **1,2×** (pitch tetap), jeda antarbagian hanya secukupnya untuk membaca.
+
+**Bisa dibagikan & disimpan**
+- [ ] Satu rumus/aturan cepat yang layak disimpan (mis. "CICILAN + BIAYA vs HARGA CASH").
+- [ ] Penutup: SIMPAN → pertanyaan komentar yang gampang dijawab (angka 1/2/3) → "KIRIM KE @teman yang …".
+- [ ] Caption semua platform + komentar pin dengan pilihan jawaban.
+
+**Kebenaran & keamanan**
+- [ ] Angka = hitungan contoh yang benar (dicek ulang), disclaimer "angka contoh, cek S&K"; tanpa nama merek/layanan.
+- [ ] Topik bersumber → `FACTS.md` dengan URL sebelum produksi.
+
+**Teknis**
+- [ ] Gaya visual beda dari episode sebelumnya dan cocok dengan metaforanya; utamakan gaya 2D yang ringan (Canvas) bila sama-sama cocok.
+- [ ] 1 request TTS per video (take utuh disimpan), baris dipotong dengan alignment isi, transkripsi cek bila server tersedia.
+- [ ] Readcheck lolos 100 %, −14 LUFS, tanpa frame hitam, durasi ≤ 60 detik, subtitle memakai angka.
+
+---
+
 ## 4. Bank ide (perlu cek fakta sebelum produksi)
 
 ### Uang & Kerja
@@ -209,6 +242,9 @@ Proyeksi: 5 video/hari ≈ $5/bulan (2026). Minimum isi saldo Gemini $5.
 |---|---|---|
 | **"Dari Peternakan ke Piring"** (sosis, Isometric Infographic, 1:42) | Versi uji 1 selesai. Kurang: narasi 3 baris terakhir (a10_1, a11_1, a11_2), produk meluncur antar lantai, adegan menggoreng & kasir, lantai kemas/gudang lebih hidup, label berdempetan | `pabrik-sosis/` |
 | **"Kopi 25 Ribu Sehari"** (Uang & Kerja ep. 1, Spreadsheet Film, 36,7 detik) | **Selesai.** Readcheck 8/8 lolos, −14,2 LUFS, transkripsi cocok, render 31 detik, 1 request TTS | `kopi-setahun/` |
+| **"Gaji Habis Tanggal 20"** (Uang & Kerja ep. 2, Stick-figure Explainer, 54 detik) | **Selesai.** | `gaji-tanggal-20/` |
+| **Kasus #1 "Belanja Diskon, Malah Boncos?"** (Diskon yang Menipu Mata, Halftone Dossier, 59,6 detik) | **Selesai** (hook direvisi) | `kasus-diskon/` |
+| **Kasus #2 "Pinjam 3 Juta, Bunga 0%, Kok Nombok?"** (Cicilan 0%, Instruction Manual Art, 58,8 detik, narasi 1,2×) | **Selesai. Patokan kualitas** (lihat §3b) | `cicilan-nol/` |
 
 ---
 
@@ -221,6 +257,6 @@ Proyeksi: 5 video/hari ≈ $5/bulan (2026). Minimum isi saldo Gemini $5.
 - [ ] Tambahkan end card CTA ("template gratis, link di bio") ke template video.
 - [ ] Naskah 10 video pertama (5 per channel) + `FACTS.md` untuk topik bersumber.
 - [ ] Bangun template **Tablet Sketch** untuk channel Parenting.
-- [ ] Episode Uang & Kerja berikutnya: "Paylater vs tunai" (cek fakta biaya terbaru dulu).
+- [x] Episode Uang & Kerja "Paylater vs tunai" → selesai sebagai Kasus #2 (angka contoh, tanpa merek).
 - [ ] Selesaikan film sosis: 3 baris narasi terakhir (1 request batch), lalu perbaikan animasi.
 - [ ] Cek aturan terbaru: label konten AI tiap platform, syarat monetisasi, kebijakan konten berulang.
