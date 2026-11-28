@@ -1,6 +1,6 @@
 # Paket Publikasi — "Kasus #2: Cicilan 0% yang Nggak Pernah 0%" (Uang & Kerja)
 
-File video: `cicilan-nol.mp4` (1080×1920, 58,6 detik) · subtitle: `subtitles_id.srt` · thumbnail: `poster.jpg` (frame detik ±1,2: "CICILAN 0% KOK BAYARNYA Rp3,36 JUTA?").
+File video: `cicilan-nol.mp4` (1080×1920, 58,8 detik) · subtitle: `subtitles_id.srt` · thumbnail: `poster.jpg` (frame detik ±1,2: "PINJAM 3 JUTA, BUNGA 0%, KOK NOMBOK?").
 Ganti `@uangdankerja` dengan nama akun finalmu. Checklist umum (label konten AI, disclaimer, pin komentar) sama seperti di `kopi-setahun/PUBLISH.md`.
 
 **Penting:** jangan sebut nama aplikasi/layanan paylater atau toko di caption maupun balasan komentar. Angka di video adalah contoh hitungan; tiap layanan punya biaya berbeda.
@@ -13,16 +13,17 @@ Angka yang dipakai (contoh): harga cicilan Rp3.000.000, 12× "0%" · biaya layan
 
 **Judul (≤100 karakter):**
 ```
-Cicilan 0% Kok Bayarnya Rp3,36 Juta? Ini 3 Biaya Tersembunyinya 📦 #Shorts
+Pinjam 3 Juta, Bunga 0%, Kok Nombok? Ini 3 Biaya Tersembunyinya 📦 #Shorts
 ```
 Alternatif:
 - `Cicilan 0% yang Nggak Pernah 0% (Hitung Sebelum Checkout!) #Shorts`
+- `Cicilan 0% Kok Bayarnya Rp3,36 Juta? #Shorts`
 - `Kenapa Cicilan 0% Bisa 24% Lebih Mahal? #Shorts`
 
 **Deskripsi:**
 ```
-Cicilan 0%… kok totalnya Rp3,36 juta? 📦
-Kita bongkar isi "kotaknya". Ada 3 komponen yang nggak tertulis di sampul:
+Pinjam 3 juta, bunga 0%… kok nombok? 📦
+Totalnya ternyata Rp3,36 juta. Kita bongkar isi "kotaknya". Ada 3 komponen yang nggak tertulis di sampul:
 
 1️⃣ Biaya layanan 1%/bulan → Rp30.000 × 12 = Rp360.000
 2️⃣ Selisih harga: harga cash cuma Rp2.700.000, Rp300.000-nya ikut dicicil
@@ -57,7 +58,7 @@ Komponen nomor berapa yang paling sering bikin kamu kecolongan: 1 (biaya layanan
 
 **Caption utama:**
 ```
-Cicilan 0% kok bayarnya Rp3,36 juta? 📦😳
+Pinjam 3 juta, bunga 0%, kok nombok? 📦😳
 3 biaya yang nggak ditulis di sampul. Nomor 3 paling licik.
 Simpan sebelum checkout & kirim ke temanmu yang lagi mau nyicil 👇
 
@@ -70,7 +71,7 @@ Hitung bareng: komponen mana yang paling sering kamu lupa? Jawab 1, 2, atau 3 di
 
 #cicilan0persen #paylater #checkout #keuangan #fyp
 ```
-**Teks cover:** `CICILAN 0% KOK Rp3,36 JUTA?`
+**Teks cover:** `PINJAM 3 JUTA, BUNGA 0%, KOK NOMBOK?`
 Catatan: kata kunci "cicilan 0%", "paylater", "checkout" ada di kalimat caption, bukan hanya di hashtag. Cukup 3–5 hashtag.
 
 ---
@@ -79,7 +80,7 @@ Catatan: kata kunci "cicilan 0%", "paylater", "checkout" ada di kalimat caption,
 
 **Caption:**
 ```
-Cicilan 0%… kok bayarnya Rp3,36 juta? 📦
+Pinjam 3 juta, bunga 0%… kok nombok? 📦
 
 Isi "kotaknya" ternyata lebih banyak dari sampulnya:
 1️⃣ Biaya layanan 1%/bln → Rp360.000 setahun
@@ -98,7 +99,7 @@ Angka contoh. Cek S&K layanan masing-masing. Konten edukasi, bukan saran keuanga
 
 #cicilan #paylater #keuangan #literasikeuangan #belanjaonline
 ```
-**Teks cover Reels:** `CICILAN 0% KOK Rp3,36 JUTA?`
+**Teks cover Reels:** `PINJAM 3 JUTA, BUNGA 0%, KOK NOMBOK?`
 Tambahan: buat 1 carousel pendamping 3 slide ("Rumus cepat sebelum checkout") dari frame langkah 1, 2, dan =. Carousel sering disimpan, dan itu menaikkan jangkauan.
 
 ---
@@ -107,7 +108,7 @@ Tambahan: buat 1 carousel pendamping 3 slide ("Rumus cepat sebelum checkout") da
 
 **Post utama (dengan video), maks. 500 karakter, 1 topik:**
 ```
-Cicilan 0% kok totalnya Rp3,36 juta?
+Pinjam 3 juta, bunga 0%, kok nombok?
 
 Contoh HP Rp3 juta, 12× "0%":
 • biaya layanan 1%/bulan = Rp360rb

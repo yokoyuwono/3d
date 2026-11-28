@@ -129,10 +129,13 @@ const M = 84;
 function sCover(t, v) {
   // cover frame
   g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 4; g.strokeRect(54, 290, W - 108, 1100); g.lineWidth = 1.5; g.strokeRect(66, 302, W - 132, 1076); g.restore();
-  ptxt(t, -.4, 'CICILAN 0%', 540, 470, { size: 150, w: 900, align: 'center' });
-  ptxt(t, -.25, 'KOK BAYARNYA', 540, 575, { size: 66, w: 800, align: 'center' });
-  if (t >= T.slam) { const m = tw('Rp3,36 JUTA?', 132, 900); mark(540 - m / 2 - 18, 610, m + 36, 140, seg(t, T.slam, T.slam + .18)); }
-  ptxt(t, T.slam, 'Rp3,36 JUTA?', 540, 720, { size: 132, w: 900, align: 'center' });
+  // the hook, fitted to the cover: two lines readable at frame 0, the punch line slams in
+  const fit = (str, max, cap) => Math.min(cap, cap * 880 / tw(str, cap, 900));
+  const s1 = fit('PINJAM 3 JUTA,', 880, 118), s2 = fit('BUNGA 0%,', 880, 118), s3 = fit('KOK NOMBOK?', 880, 150);
+  ptxt(t, -.4, 'PINJAM 3 JUTA,', 540, 440, { size: s1, w: 900, align: 'center' });
+  ptxt(t, -.25, 'BUNGA 0%,', 540, 570, { size: s2, w: 900, align: 'center' });
+  if (t >= T.slam) { const m = tw('KOK NOMBOK?', s3, 900); mark(540 - m / 2 - 18, 600, m + 36, s3 * 1.08, seg(t, T.slam, T.slam + .18)); }
+  ptxt(t, T.slam, 'KOK NOMBOK?', 540, 600 + s3 * .86, { size: s3, w: 900, align: 'center' });
   // the box, its flaps opening on "kita bongkar"
   const lid = ss(seg(t, T.open, T.open + .7));
   carton(v, [0, 0, 0], { lid });

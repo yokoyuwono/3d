@@ -1,11 +1,11 @@
 # Kasus #2: Cicilan 0% yang Nggak Pernah 0% — treatment
 
-Channel "Uang & Kerja" · gaya **Instruction Manual Art** · 1080×1920 · 30 fps · 58,6 detik · narasi Gemini TTS (id-id-podcaster-1), dipercepat 1,2×.
+Channel "Uang & Kerja" · gaya **Instruction Manual Art** · 1080×1920 · 30 fps · 58,8 detik · narasi Gemini TTS (id-id-podcaster-1), dipercepat 1,2×.
 
 **Metafora:** "cicilan 0%" adalah kotak produk. Sampulnya menulis 0%, tapi isi kotaknya punya 3 komponen yang tidak tertulis. Kuning = komponen baru (di sini: biaya yang tersembunyi), lalu berubah putih setelah dijelaskan.
 
 **Penahan penonton (retensi):**
-- Pertanyaan di frame 0: "CICILAN 0% KOK BAYARNYA Rp3,36 JUTA?" (jawabannya baru lengkap di detik 40).
+- Pertanyaan di frame 0: "PINJAM 3 JUTA, BUNGA 0%," lalu "KOK NOMBOK?" menghantam di 0,45 dtk (jawabannya baru lengkap di detik 40).
 - Janji terbuka: "ada 3 komponen… yang terakhir paling licik" + lingkaran merah di komponen ke-3.
 - Progres tetap di header: lingkaran 1·2·3 (kosong → kuning → putih) dan penghitung "+Rp… vs CASH" yang naik.
 - Halaman manual turun langkah demi langkah (1, 2, 3, =), tiap langkah punya angka besar yang menutup.
@@ -13,7 +13,7 @@ Channel "Uang & Kerja" · gaya **Instruction Manual Art** · 1080×1920 · 30 fp
 
 | Waktu | Bagian | Isi |
 |---|---|---|
-| 0–7,8 | Sampul | Judul cetak "CICILAN 0% / KOK BAYARNYA / Rp3,36 JUTA?" (blok kuning di 0,45 dtk), kotak "0%", tutup kotak terbuka. |
+| 0–8 | Sampul | Judul cetak "PINJAM 3 JUTA, / BUNGA 0%, / KOK NOMBOK?" (blok kuning di 0,45 dtk), kotak "0%", tutup kotak terbuka. |
 | 7,8–15,9 | Isi kotak | Komponen terbang lewat garis putus-putus ke kotak daftar isi: 1× HP, lalu 12× koin, 1× balok, 1× perangkap (kuning, bertanda "?"). |
 | 15,9–22,3 | Langkah 1 | 12 koin masuk satu per satu: 12× Rp30.000 = Rp360.000. |
 | 22,3–28,2 | Langkah 2 | Label harga cicilan vs cash, balok kuning "300rb" meluncur keluar: 3.000.000 − 2.700.000 = Rp300.000. |
