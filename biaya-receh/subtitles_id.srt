@@ -1,0 +1,107 @@
+1
+00:00:00,150 --> 00:00:01,603
+Cuma Rp2.500 per transfer,
+
+2
+00:00:01,623 --> 00:00:03,269
+kok setahun jadi sejuta?
+
+3
+00:00:03,289 --> 00:00:04,528
+Ini kasus biaya admin receh.
+
+4
+00:00:04,548 --> 00:00:07,101
+Kita hitung per minggu, lalu ×52.
+
+5
+00:00:07,651 --> 00:00:08,587
+Ada 3 biaya kecil.
+
+6
+00:00:08,607 --> 00:00:10,187
+Yang terakhir paling licik.
+
+7
+00:00:11,337 --> 00:00:12,475
+1: transfer beda bank.
+
+8
+00:00:12,495 --> 00:00:14,652
+Rp2.500, 4× seminggu.
+
+9
+00:00:14,672 --> 00:00:16,720
+Setahun: Rp520 ribu.
+
+10
+00:00:17,770 --> 00:00:19,216
+2: top up dompet digital.
+
+11
+00:00:19,236 --> 00:00:21,190
+Rp1.000, 3× seminggu. Setahun:
+
+12
+00:00:21,210 --> 00:00:23,195
+Rp156 ribu.
+
+13
+00:00:24,345 --> 00:00:25,161
+3, paling licik:
+
+14
+00:00:25,181 --> 00:00:26,436
+tarik tunai di ATM bank lain.
+
+15
+00:00:26,456 --> 00:00:28,152
+Rp7.500, seminggu sekali.
+
+16
+00:00:28,172 --> 00:00:30,551
+Nggak kerasa, karena langsung kepotong dari saldo.
+
+17
+00:00:30,571 --> 00:00:32,309
+Setahun: Rp390 ribu.
+
+18
+00:00:33,859 --> 00:00:35,827
+Totalnya Rp1.066.000.
+
+19
+00:00:35,847 --> 00:00:37,738
+Habis buat biaya, bukan barang.
+
+20
+00:00:38,488 --> 00:00:40,133
+Gabung transfer jadi seminggu sekali,
+
+21
+00:00:40,153 --> 00:00:42,699
+top up seminggu sekali, tarik tunai di ATM bank sendiri.
+
+22
+00:00:42,719 --> 00:00:45,229
+Biayanya tinggal Rp182 ribu.
+
+23
+00:00:46,429 --> 00:00:46,915
+Rumusnya:
+
+24
+00:00:46,935 --> 00:00:50,323
+biaya × berapa kali seminggu × 52.
+
+25
+00:00:50,573 --> 00:00:51,691
+Simpan, dan tulis di komen:
+
+26
+00:00:51,711 --> 00:00:53,551
+kamu paling sering kena nomor berapa?
+
+27
+00:00:53,571 --> 00:00:55,366
+Kirim ke temanmu yang hobi transfer receh!

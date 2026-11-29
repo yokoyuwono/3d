@@ -1,0 +1,15 @@
+Kasus #4: Cuma 2.500 per Transfer, Kok Setahun Jadi Sejuta? — channel "Uang & Kerja" (Pictogram Motion), 1080×1920, 30 fps, 57,4 detik
+Seluruh gambar dibuat dengan kode (Canvas 2D). Angka adalah contoh hitungan (tarif tiap bank/layanan berbeda); edukasi, bukan saran keuangan.
+Tidak menyebut nama bank, aplikasi, atau layanan apa pun.
+
+Suara narasi
+- Google Gemini TTS, model gemini-3.8-flash-tts, suara "id-id-podcaster-1" — 1 request batch (voice/narration.json, take utuh di voice/full_take.wav); batas baris dari jeda + satu batas dikoreksi dengan transkripsi gemini-3.5-transcribe; jeda panjang dipendekkan dan dipercepat 1,2× tanpa mengubah pitch (tools/prep.py). Tunduk pada ketentuan layanan Gemini API.
+
+Musik: komposisi orisinal (tools/score.py), instrumen sampel lewat core/audio/sampler.py (pustaka Lemo-Opuscar)
+- Versilian Community Sample Library (VCSL): claps, shaker, woodblock, marimba, glockenspiel, vibraphone — CC0 1.0
+- VS Chamber Orchestra: Community Edition (Versilian Studios / Sam Gossner): claves, crash — CC0 1.0
+- FreePats (freepats.zenvoid.org): fingered electric bass — CC0 1.0
+- Piano: "Salamander Grand Piano V3" by Alexander Holm, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+Efek suara: disintesis di tools/mix.py.
+Font (SIL Open Font License 1.1, lisensi di fonts/): Inter (Rasmus Andersson) · JetBrains Mono (JetBrains)
+Kode: engine.js dari demo gaya "Pictogram Motion" di pustaka Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), © Lemomo (LemoLab), MIT License (LICENSE-MIT-engine.txt); diubah ke bingkai vertikal dan set motif "money".

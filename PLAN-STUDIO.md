@@ -246,6 +246,7 @@ Proyeksi: 5 video/hari ≈ $5/bulan (2026). Minimum isi saldo Gemini $5.
 | **Kasus #1 "Belanja Diskon, Malah Boncos?"** (Diskon yang Menipu Mata, Halftone Dossier, 59,6 detik) | **Selesai** (hook direvisi) | `kasus-diskon/` |
 | **Kasus #2 "Pinjam 3 Juta, Bunga 0%, Kok Nombok?"** (Cicilan 0%, Instruction Manual Art, 58,8 detik, narasi 1,2×) | **Selesai. Patokan kualitas** (lihat §3b) | `cicilan-nol/` |
 | **Kasus #3 "Cuma 50 Ribuan Sebulan, Kok Setahun Habis 3 Juta?"** (Langganan bocor, Thermal Camera 2D, 58,7 detik, narasi 1,2×) | **Selesai** | `langganan-bocor/` |
+| **Kasus #4 "Cuma 2.500 per Transfer, Kok Setahun Jadi Sejuta?"** (Biaya admin receh, Pictogram Motion, 57,4 detik, narasi 1,2×) | **Selesai** | `biaya-receh/` |
 
 ---
 

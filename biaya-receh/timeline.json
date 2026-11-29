@@ -1,0 +1,233 @@
+{
+ "end": 57.416,
+ "voice": [
+  {
+   "id": "l01",
+   "t0": 0.15,
+   "t1": 3.039,
+   "text": "Cuma dua ribu lima ratus per transfer, kok setahun jadi sejuta?",
+   "sub": "Cuma Rp2.500 per transfer, kok setahun jadi sejuta?"
+  },
+  {
+   "id": "l02",
+   "t0": 3.289,
+   "t1": 6.751,
+   "text": "Ini kasus biaya admin receh. Kita hitung per minggu, lalu kali lima puluh dua.",
+   "sub": "Ini kasus biaya admin receh. Kita hitung per minggu, lalu ×52."
+  },
+  {
+   "id": "l03",
+   "t0": 7.651,
+   "t1": 9.837,
+   "text": "Ada tiga biaya kecil. Yang terakhir paling licik.",
+   "sub": "Ada 3 biaya kecil. Yang terakhir paling licik."
+  },
+  {
+   "id": "l04",
+   "t0": 11.337,
+   "t1": 14.472,
+   "text": "Satu: transfer beda bank. Dua ribu lima ratus, empat kali seminggu.",
+   "sub": "1: transfer beda bank. Rp2.500, 4× seminggu."
+  },
+  {
+   "id": "l05",
+   "t0": 14.672,
+   "t1": 16.37,
+   "text": "Setahun: lima ratus dua puluh ribu.",
+   "sub": "Setahun: Rp520 ribu."
+  },
+  {
+   "id": "l06",
+   "t0": 17.77,
+   "t1": 22.845,
+   "text": "Dua: top up dompet digital. Seribu, tiga kali seminggu. Setahun: seratus lima puluh enam ribu.",
+   "sub": "2: top up dompet digital. Rp1.000, 3× seminggu. Setahun: Rp156 ribu."
+  },
+  {
+   "id": "l07",
+   "t0": 24.345,
+   "t1": 30.371,
+   "text": "Tiga, paling licik: tarik tunai di ATM bank lain. Tujuh ribu lima ratus, seminggu sekali. Nggak kerasa, karena langsung kepotong dari saldo.",
+   "sub": "3, paling licik: tarik tunai di ATM bank lain. Rp7.500, seminggu sekali. Nggak kerasa, karena langsung kepotong dari saldo."
+  },
+  {
+   "id": "l08",
+   "t0": 30.571,
+   "t1": 31.959,
+   "text": "Setahun: tiga ratus sembilan puluh ribu.",
+   "sub": "Setahun: Rp390 ribu."
+  },
+  {
+   "id": "l09",
+   "t0": 33.859,
+   "t1": 37.388,
+   "text": "Totalnya satu juta enam puluh enam ribu. Habis buat biaya, bukan barang.",
+   "sub": "Totalnya Rp1.066.000. Habis buat biaya, bukan barang."
+  },
+  {
+   "id": "l10",
+   "t0": 38.488,
+   "t1": 44.879,
+   "text": "Gabung transfer jadi seminggu sekali, top up seminggu sekali, tarik tunai di ATM bank sendiri. Biayanya tinggal seratus delapan puluh dua ribu.",
+   "sub": "Gabung transfer jadi seminggu sekali, top up seminggu sekali, tarik tunai di ATM bank sendiri. Biayanya tinggal Rp182 ribu."
+  },
+  {
+   "id": "l11",
+   "t0": 46.429,
+   "t1": 49.973,
+   "text": "Rumusnya: biaya, kali berapa kali seminggu, kali lima puluh dua.",
+   "sub": "Rumusnya: biaya × berapa kali seminggu × 52."
+  },
+  {
+   "id": "l12",
+   "t0": 50.573,
+   "t1": 53.271,
+   "text": "Simpan, dan tulis di komen: kamu paling sering kena nomor berapa?",
+   "sub": "Simpan, dan tulis di komen: kamu paling sering kena nomor berapa?"
+  },
+  {
+   "id": "l13",
+   "t0": 53.571,
+   "t1": 55.016,
+   "text": "Kirim ke temanmu yang hobi transfer receh!",
+   "sub": "Kirim ke temanmu yang hobi transfer receh!"
+  }
+ ],
+ "cues": [
+  {
+   "t0": 0.15,
+   "t1": 1.603,
+   "text": "Cuma Rp2.500 per transfer,"
+  },
+  {
+   "t0": 1.623,
+   "t1": 3.269,
+   "text": "kok setahun jadi sejuta?"
+  },
+  {
+   "t0": 3.289,
+   "t1": 4.528,
+   "text": "Ini kasus biaya admin receh."
+  },
+  {
+   "t0": 4.548,
+   "t1": 7.101,
+   "text": "Kita hitung per minggu, lalu ×52."
+  },
+  {
+   "t0": 7.651,
+   "t1": 8.587,
+   "text": "Ada 3 biaya kecil."
+  },
+  {
+   "t0": 8.607,
+   "t1": 10.187,
+   "text": "Yang terakhir paling licik."
+  },
+  {
+   "t0": 11.337,
+   "t1": 12.475,
+   "text": "1: transfer beda bank."
+  },
+  {
+   "t0": 12.495,
+   "t1": 14.652,
+   "text": "Rp2.500, 4× seminggu."
+  },
+  {
+   "t0": 14.672,
+   "t1": 16.72,
+   "text": "Setahun: Rp520 ribu."
+  },
+  {
+   "t0": 17.77,
+   "t1": 19.216,
+   "text": "2: top up dompet digital."
+  },
+  {
+   "t0": 19.236,
+   "t1": 21.19,
+   "text": "Rp1.000, 3× seminggu. Setahun:"
+  },
+  {
+   "t0": 21.21,
+   "t1": 23.195,
+   "text": "Rp156 ribu."
+  },
+  {
+   "t0": 24.345,
+   "t1": 25.161,
+   "text": "3, paling licik:"
+  },
+  {
+   "t0": 25.181,
+   "t1": 26.436,
+   "text": "tarik tunai di ATM bank lain."
+  },
+  {
+   "t0": 26.456,
+   "t1": 28.152,
+   "text": "Rp7.500, seminggu sekali."
+  },
+  {
+   "t0": 28.172,
+   "t1": 30.551,
+   "text": "Nggak kerasa, karena langsung kepotong dari saldo."
+  },
+  {
+   "t0": 30.571,
+   "t1": 32.309,
+   "text": "Setahun: Rp390 ribu."
+  },
+  {
+   "t0": 33.859,
+   "t1": 35.827,
+   "text": "Totalnya Rp1.066.000."
+  },
+  {
+   "t0": 35.847,
+   "t1": 37.738,
+   "text": "Habis buat biaya, bukan barang."
+  },
+  {
+   "t0": 38.488,
+   "t1": 40.133,
+   "text": "Gabung transfer jadi seminggu sekali,"
+  },
+  {
+   "t0": 40.153,
+   "t1": 42.699,
+   "text": "top up seminggu sekali, tarik tunai di ATM bank sendiri."
+  },
+  {
+   "t0": 42.719,
+   "t1": 45.229,
+   "text": "Biayanya tinggal Rp182 ribu."
+  },
+  {
+   "t0": 46.429,
+   "t1": 46.915,
+   "text": "Rumusnya:"
+  },
+  {
+   "t0": 46.935,
+   "t1": 50.323,
+   "text": "biaya × berapa kali seminggu × 52."
+  },
+  {
+   "t0": 50.573,
+   "t1": 51.691,
+   "text": "Simpan, dan tulis di komen:"
+  },
+  {
+   "t0": 51.711,
+   "t1": 53.551,
+   "text": "kamu paling sering kena nomor berapa?"
+  },
+  {
+   "t0": 53.571,
+   "t1": 55.366,
+   "text": "Kirim ke temanmu yang hobi transfer receh!"
+  }
+ ]
+}
