@@ -86,6 +86,12 @@ Setiap ide dan video baru wajib lolos daftar ini sebelum dikirim.
 - [ ] Penutup: SIMPAN → pertanyaan komentar yang gampang dijawab (angka 1/2/3) → "KIRIM KE @teman yang …".
 - [ ] Caption semua platform + komentar pin dengan pilihan jawaban.
 
+**Hitungan untuk orang awam** (masukan setelah Kasus #4)
+- [ ] Setiap hitungan dijabarkan langkah demi langkah, diucapkan **dan** ditampilkan di layar: dari satuan kecil dulu (sekali → seminggu), lalu "× 52 karena setahun ada 52 minggu", lalu penjumlahan akhir ditulis bersusun.
+- [ ] Sebutkan operasinya dengan kata ("empat kali dua ribu lima ratus = sepuluh ribu"), jangan hanya hasil.
+- [ ] Baris hitungan dibaca lebih lambat (±1,05×). Pembuka dan penutup tetap cepat (1,2×). Jeda setelah tiap hasil cukup untuk dibaca.
+- [ ] Durasi boleh sampai ±75 detik bila langkahnya memang perlu. Kejelasan lebih penting dari batas 60 detik.
+
 **Kebenaran & keamanan**
 - [ ] Angka = hitungan contoh yang benar (dicek ulang), disclaimer "angka contoh, cek S&K"; tanpa nama merek/layanan.
 - [ ] Topik bersumber → `FACTS.md` dengan URL sebelum produksi.
@@ -93,7 +99,7 @@ Setiap ide dan video baru wajib lolos daftar ini sebelum dikirim.
 **Teknis**
 - [ ] Gaya visual beda dari episode sebelumnya dan cocok dengan metaforanya; utamakan gaya 2D yang ringan (Canvas) bila sama-sama cocok.
 - [ ] 1 request TTS per video (take utuh disimpan), baris dipotong dengan alignment isi, transkripsi cek bila server tersedia.
-- [ ] Readcheck lolos 100 %, −14 LUFS, tanpa frame hitam, durasi ≤ 60 detik, subtitle memakai angka.
+- [ ] Readcheck lolos 100 %, −14 LUFS, tanpa frame hitam, durasi ≤ 60 detik (≤ ±75 detik bila hitungannya banyak), subtitle memakai angka.
 
 ---
 

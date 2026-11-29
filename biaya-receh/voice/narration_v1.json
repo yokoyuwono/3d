@@ -1,0 +1,15 @@
+[
+ {"id":"l01","style":"dry, flat, slightly sarcastic, curious, brisk","text":"Cuma dua ribu lima ratus per transfer, kok setahun jadi sejuta?","sub":"Cuma Rp2.500 per transfer, kok setahun jadi sejuta?"},
+ {"id":"l02","style":"flat, deadpan, brisk","text":"Ini kasus biaya admin receh. Kita hitung per minggu, lalu kali lima puluh dua.","sub":"Ini kasus biaya admin receh. Kita hitung per minggu, lalu ×52."},
+ {"id":"l03","style":"flat, low, a little suspicious","text":"Ada tiga biaya kecil. Yang terakhir paling licik.","sub":"Ada 3 biaya kecil. Yang terakhir paling licik."},
+ {"id":"l04","style":"flat, brisk report","text":"Satu: transfer beda bank. Dua ribu lima ratus, empat kali seminggu.","sub":"1: transfer beda bank. Rp2.500, 4× seminggu."},
+ {"id":"l05","style":"flat, firm","text":"Setahun: lima ratus dua puluh ribu.","sub":"Setahun: Rp520 ribu."},
+ {"id":"l06","style":"flat, brisk report","text":"Dua: top up dompet digital. Seribu, tiga kali seminggu. Setahun: seratus lima puluh enam ribu.","sub":"2: top up dompet digital. Rp1.000, 3× seminggu. Setahun: Rp156 ribu."},
+ {"id":"l07","style":"flat, dry, a little ominous, brisk","text":"Tiga, paling licik: tarik tunai di ATM bank lain. Tujuh ribu lima ratus, seminggu sekali. Nggak kerasa, karena langsung kepotong dari saldo.","sub":"3, paling licik: tarik tunai di ATM bank lain. Rp7.500, seminggu sekali. Nggak kerasa, karena langsung kepotong dari saldo."},
+ {"id":"l08","style":"flat, firm","text":"Setahun: tiga ratus sembilan puluh ribu.","sub":"Setahun: Rp390 ribu."},
+ {"id":"l09","style":"flat, firm, slower","text":"Totalnya satu juta enam puluh enam ribu. Habis buat biaya, bukan barang.","sub":"Totalnya Rp1.066.000. Habis buat biaya, bukan barang."},
+ {"id":"l10","style":"calm, a little relieved, brisk","text":"Gabung transfer jadi seminggu sekali, top up seminggu sekali, tarik tunai di ATM bank sendiri. Biayanya tinggal seratus delapan puluh dua ribu.","sub":"Gabung transfer jadi seminggu sekali, top up seminggu sekali, tarik tunai di ATM bank sendiri. Biayanya tinggal Rp182 ribu."},
+ {"id":"l11","style":"calm, helpful, brisk","text":"Rumusnya: biaya, kali berapa kali seminggu, kali lima puluh dua.","sub":"Rumusnya: biaya × berapa kali seminggu × 52."},
+ {"id":"l12","style":"warm, curious","text":"Simpan, dan tulis di komen: kamu paling sering kena nomor berapa?","sub":"Simpan, dan tulis di komen: kamu paling sering kena nomor berapa?"},
+ {"id":"l13","style":"warm, playful, inviting","text":"Kirim ke temanmu yang hobi transfer receh!","sub":"Kirim ke temanmu yang hobi transfer receh!"}
+]

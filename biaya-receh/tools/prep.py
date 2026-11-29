@@ -28,9 +28,10 @@ for l in LINES:
         else: i += 1
     y = y[keep]
     po = os.path.join(V, 'trim', l['id'] + '.wav'); sf.write(po, y, sr)
-    if TEMPO != 1:
+    tempo = l.get('tempo', TEMPO)   # math lines can be read slower than the rest
+    if tempo != 1:
         import subprocess; tmp = po + '.tmp.wav'
-        subprocess.run([os.environ.get('FFMPEG', '/root/lemo-tools/bin/ffmpeg'), '-loglevel', 'error', '-y', '-i', po, '-af', f'atempo={TEMPO}', tmp], check=True); os.replace(tmp, po)
+        subprocess.run([os.environ.get('FFMPEG', '/root/lemo-tools/bin/ffmpeg'), '-loglevel', 'error', '-y', '-i', po, '-af', f'atempo={tempo}', tmp], check=True); os.replace(tmp, po)
         y, sr = sf.read(po, dtype='float32')
     t += GAP[l['id']]; d = len(y) / sr
     out.append({'id': l['id'], 't0': round(t, 3), 't1': round(t + d, 3), 'text': l['text'], 'sub': l.get('sub', l['text'])}); t += d

@@ -103,9 +103,11 @@ function sHook(t) {
 function sTitle(t) {
   background(t, 'ink', false, 4);
   chip(t, T.c[1] + .05, 'KASUS #4 · BIAYA ADMIN RECEH', 70, 330, P.ink.accent, '#231902', 30);
-  mt(t, T.c[1] + .25, 'PER MINGGU', 70, 560, 130, G.CREAM, { fit: 940 });
-  mt(t, wAt('l02', 'lalu') - .25, '× 52', 70, 880, 330, P.ink.accent, { dur: .3 });
-  for (let i = 0; i < 52; i++) { const ti = wAt('l02', 'lalu') + .2 + i * .02; if (t > ti) G.disc(g, 110 + (i % 13) * 66, 1010 + Math.floor(i / 13) * 66, 22, i % 4 === 3 ? P.ink.accent : P.ink.t[4]); }
+  mt(t, wAt('l02', 'hitung') - .1, '1. HITUNG', 70, 500, 100, G.CREAM, { fit: 940 });
+  mt(t, wAt('l02', 'hitung') + .1, 'SEMINGGU DULU', 70, 610, 100, G.CREAM, { fit: 940 });
+  mt(t, wAt('l02', 'baru') - .1, '2. × 52', 70, 820, 210, P.ink.accent, { dur: .3 });
+  mt(t, wAt('l02', 'karena') - .1, '1 TAHUN = 52 MINGGU', 70, 930, 52, G.CREAM, { mono: true, w: 800, ls: '1px', fit: 940 });
+  for (let i = 0; i < 52; i++) { const ti = wAt('l02', 'karena') + .1 + i * .03; if (t > ti) G.disc(g, 110 + (i % 13) * 66, 1010 + Math.floor(i / 13) * 66, 22, i % 4 === 3 ? P.ink.accent : P.ink.t[4]); }
 }
 const SUS = [{ hk: 'teal', name: 'TRANSFER', draw: (x, y, s, c, c2) => { bank(x - s * .45, y + s * .3, s * .5, c); bank(x + s * .45, y + s * .3, s * .5, c); arrow(x - s * .3, y - s * .35, x + s * .3, y - s * .35, s * .07, c2); } },
   { hk: 'violet', name: 'TOP UP', draw: (x, y, s, c, c2) => phone(x, y, s * .9, c, c2) },
@@ -125,25 +127,30 @@ function sSuspects(t) {
     mt(t, T.sly, 'PALING LICIK', 70 + 2 * 320 + 150, 1270, 40, P.ink.accent, { align: 'center', mono: true, w: 800, ls: '2px' }); }
 }
 // one chapter: card title → hero on its sun disc → rate line + week row (stamps on beats) → year dots + count-up slam
+// one chapter, step by step: the fee once → × times a week = per week (stamps on the week row) → × 52 = per year (52 dots + count)
 function sChapter(t, n) {
   const ch = T.ch[n - 1], hk = ch.hk, C = P[hk], fg = C.fg, t0 = T.c[n + 2];
   background(t, hk, t < t0 + BEAT * 2, 10 + n);
   const yearOn = t >= ch.year - .15;
   if (!yearOn) { mt(t, t0 + .05, ch.t1, 70, 450, 140, fg, { fit: 940 }); mt(t, t0 + .13, ch.t2, 70, 570, 90, fg, { fit: 940, w: 800 }); }
-  else { mt(t, ch.year - .1, 'SETAHUN', 70, 440, 70, fg, { mono: true, w: 800, ls: '6px' }); counter(t, ch.year, ch.year + .6, 0, ch.total, 70, 600, 150, fg); }
-  sunDisc(540, 880, 230, C.t[3]);
-  ch.hero(t, 540, 880, 300, fg, C.t[0]);
-  if (t >= ch.rate - .05) mt(t, ch.rate - .05, ch.rateTxt, 70, 1170, 56, fg, { mono: true, w: 800, ls: '1px', fit: 940 });
-  if (!yearOn && t >= ch.rate) weekRow(t, 80, 1210, 131, C.t[1], fg, ch.days, ch.rate + .3, [P.yellow.t[2], P.yellow.t[0]]);
-  if (yearOn) yearDots(t, ch.year, 124, 1196, 64, P.yellow.t[2], C.t[1]);
+  else { mt(t, ch.year - .1, 'SETAHUN', 70, 440, 70, fg, { mono: true, w: 800, ls: '6px' }); counter(t, ch.res, ch.res + .6, 0, ch.total, 70, 600, 150, fg); }
+  sunDisc(540, 870, 210, C.t[3]);
+  ch.hero(t, 540, 870, 280, fg, C.t[0]);
+  // the working, one line per step, on a dark band so it always reads
+  const steps = [[ch.once, ch.onceTxt], [ch.week, ch.weekTxt], [ch.year, ch.yearTxt]];
+  let k = -1; steps.forEach(([ts], i) => { if (t >= ts - .05) k = i; });
+  if (k >= 0) { const [ts, txt] = steps[k]; G.rrect(g, 50, 1100, 980, 92, 16, G.rgba('#111521', .55)); mt(t, ts - .05, txt, 80, 1166, 52, fg, { mono: true, w: 800, ls: '0px', fit: 920 });
+    if (k === 1 && t >= ch.week + .4) mt(t, ch.week + .4, '= ' + rp(ch.perWeek) + ' / MINGGU', 80, 1250, 46, P.yellow.t[3], { mono: true, w: 800, ls: '0px' }); }
+  if (!yearOn && t >= ch.week) weekRow(t, 80, 1290, 131, C.t[1], fg, ch.days, ch.week + .2, [P.yellow.t[2], P.yellow.t[0]]);
+  if (yearOn) yearDots(t, ch.year, 124, 1220, 60, P.yellow.t[2], C.t[1]);
 }
 function heroTransfer(t, x, y, s, c, c2) {
   bank(x - s * .45, y + s * .35, s * .5, c); bank(x + s * .45, y + s * .35, s * .5, c);
-  const ch = T.ch[0], u = ((t - ch.rate - .3) / BEAT) % 1, live = t > ch.rate + .3 && t < ch.rate + .3 + 4 * BEAT;
+  const ch = T.ch[0], u = ((t - ch.week - .2) / BEAT) % 1, live = t > ch.week + .2 && t < ch.week + .2 + 4 * BEAT;
   G.seg(g, [x - s * .3, y - s * .25], [x + s * .3, y - s * .25], s * .05, c2);
   coin(live ? lerp(x - s * .3, x + s * .3, E.io(u)) : x, y - s * .25 - (live ? Math.sin(u * Math.PI) * s * .2 : 0), s * .1, P.yellow.t[2], P.yellow.t[0]);
 }
-function heroTopup(t, x, y, s, c, c2) { const ch = T.ch[1], pulse = t > ch.rate + .3 ? 1 + .12 * Math.exp(-10 * (((t - ch.rate - .3) / BEAT) % 1)) : 1; phone(x, y, s * .9, c, c2, pulse); }
+function heroTopup(t, x, y, s, c, c2) { const ch = T.ch[1], pulse = t > ch.week + .2 ? 1 + .12 * Math.exp(-10 * (((t - ch.rate - .3) / BEAT) % 1)) : 1; phone(x, y, s * .9, c, c2, pulse); }
 function heroAtm(t, x, y, s, c, c2) {
   const ch = T.ch[2]; const card = E.oExp(seg(t, ch.rate, ch.rate + .4)), cash = E.oExp(seg(t, ch.rate + .5, ch.rate + .9));
   atm(x - s * .2, y + s * .05, s * .85, c, c2, card, cash);
@@ -151,53 +158,57 @@ function heroAtm(t, x, y, s, c, c2) {
   const lv = 1 - .45 * E.io(seg(t, ch.sneak, ch.sneak + 1.0)); walletIcon(x + s * .55, y + s * .4, s * .42, c, c2, lv);
   if (t > ch.sneak) mt(t, ch.sneak + .1, '−Rp7.500', x + s * .55, y + s * .05, 40, G.CREAM, { align: 'center', mono: true, w: 800, rec: false });
 }
+// the sum, written out like on paper
 function sTotal(t) {
-  const C = P.yellow; background(t, 'yellow', t < T.c[6] + BEAT * 2, 20);
-  mt(t, T.c[6] + .05, 'SETAHUN, HABIS', 70, 440, 70, C.fg, { mono: true, w: 800, ls: '4px' });
-  counter(t, T.slamT, T.slamT + .9, 0, 1066000, 70, 640, 158, C.fg, {});
-  SUS.forEach((s, i) => { const x = 70 + i * 320, y = 760; G.rrect(g, x, y, 300, 380, 26, C.t[0]); s.draw(x + 150, y + 170, 150, C.fg === G.CREAM ? G.CREAM : '#231902', C.t[3]); });
-  mt(t, T.slamT + .4, '520rb + 156rb + 390rb', 70, 1240, 50, C.fg, { mono: true, w: 800, ls: '0px', fit: 940 });
-  mt(t, T.slamT + .5, 'HABIS BUAT BIAYA,', 70, 1340, 64, C.fg, { fit: 940 });
-  mt(t, T.slamT + .7, 'BUKAN BARANG.', 70, 1420, 64, C.fg, { fit: 940 });
+  const C = P.yellow, ink = '#231902'; background(t, 'yellow', t < T.c[6] + BEAT * 2, 20);
+  mt(t, T.c[6] + .05, 'KITA JUMLAHKAN', 70, 420, 64, ink, { mono: true, w: 800, ls: '4px' });
+  const rows = [[T.add[0], '  Rp520.000', 'transfer'], [T.add[1], '+ Rp156.000', 'top up'], [T.add[2], '+ Rp390.000', 'tarik tunai']];
+  rows.forEach(([ts, s1, lab], i) => { mt(t, ts, s1, 70, 560 + i * 110, 92, ink, { mono: true, w: 800, ls: '0px' }); if (t > ts + .3) { g.save(); g.font = G.F.mono(28, 700); g.fillStyle = ink; g.globalAlpha = .7; g.fillText(lab, 760, 545 + i * 110); g.restore(); } });
+  if (t > T.slamT - .2) { const p = E.oExp(seg(t, T.slamT - .2, T.slamT + .1)); g.fillStyle = ink; g.fillRect(70, 820, 820 * p, 8); }
+  counter(t, T.slamT, T.slamT + .9, 0, 1066000, 70, 990, 150, ink, {});
+  mt(t, T.habis - .1, 'HABIS BUAT BIAYA,', 70, 1170, 72, ink, { fit: 940 });
+  mt(t, T.habis + .25, 'BUKAN BUAT BARANG.', 70, 1260, 72, ink, { fit: 940 });
 }
 function sAfter(t) {
-  // split screen along a grid line: as it is vs bundled
+  // split screen along a grid line: as it is vs bundled, with the yearly working on each row
   const L = P.coral, R = P.sky, t0 = T.c[7];
   g.fillStyle = L.t[2]; g.fillRect(0, 0, W / 2, H); g.fillStyle = R.t[2]; g.fillRect(W / 2, 0, W / 2, H);
   const pl = pat('coral', 31, .3), pr = pat('sky', 32, .3); g.save(); g.beginPath(); g.rect(0, 0, W / 2, H); g.clip(); G.drawPattern(g, pl, j => (j % 2 ? 1 : -1) * t * 18); g.restore();
   g.save(); g.beginPath(); g.rect(W / 2, 0, W / 2, H); g.clip(); G.drawPattern(g, pr, j => (j % 2 ? -1 : 1) * t * 18); g.restore();
-  mt(t, t0 + .05, 'SEKARANG', 50, 400, 56, L.fg, { fit: 440 }); mt(t, t0 + .15, 'DIGABUNG', 590, 400, 56, R.fg, { fit: 440 });
-  const rows = [['TRANSFER', 4, 1], ['TOP UP', 3, 1], ['ATM LAIN', 1, 0]], ts = [wAt('l10', 'Gabung'), wAt('l10', 'top up'), wAt('l10', 'tarik')];
-  rows.forEach(([nm, a, b], i) => { const y = 520 + i * 190;
+  mt(t, t0 + .05, 'SEKARANG', 50, 380, 56, L.fg, { fit: 440 }); mt(t, t0 + .15, 'DIGABUNG', 590, 380, 56, R.fg, { fit: 440 });
+  const rows = [['TRANSFER', 4, 1, 'Rp520.000', 'Rp130.000'], ['TOP UP', 3, 1, 'Rp156.000', 'Rp52.000'], ['ATM LAIN', 1, 0, 'Rp390.000', 'Rp0']];
+  rows.forEach(([nm, a, b, ya, yb], i) => { const y = 480 + i * 220;
     g.save(); g.font = G.F.mono(26, 800); g.fillStyle = L.fg; g.fillText(nm, 50, y); g.fillStyle = R.fg; g.fillText(nm, 590, y); g.restore();
-    for (let k = 0; k < a; k++) coin(80 + k * 100, y + 70, 38, P.yellow.t[2], P.yellow.t[0]);
-    for (let k = 0; k < b; k++) if (t > ts[i]) coin(620 + k * 100, y + 70, 38 * E.oBack(seg(t, ts[i], ts[i] + .25), 2), P.yellow.t[2], P.yellow.t[0]);
-    if (b === 0 && t > ts[i]) { g.save(); g.font = G.F.en(900, 70); g.fillStyle = R.fg; g.fillText('0', 620, y + 95); g.restore(); }
-    if (t > ts[i]) { g.save(); g.font = G.F.mono(22, 700); g.fillStyle = R.fg; g.globalAlpha = .8; g.fillText('/minggu', 590 + Math.max(1, b) * 100 + 40, y + 80); g.restore(); }
+    for (let k = 0; k < a; k++) coin(80 + k * 96, y + 60, 36, P.yellow.t[2], P.yellow.t[0]);
+    g.save(); g.font = G.F.mono(30, 800); g.fillStyle = L.fg; g.fillText(ya + '/thn', 50, y + 150); g.restore();
+    if (t > T.how[i]) { for (let k = 0; k < b; k++) coin(620 + k * 96, y + 60, 36 * E.oBack(seg(t, T.how[i], T.how[i] + .25), 2), P.yellow.t[2], P.yellow.t[0]);
+      if (b === 0) { g.save(); g.font = G.F.en(900, 64); g.fillStyle = R.fg; g.fillText('0', 610, y + 84); g.restore(); }
+      g.save(); g.font = G.F.mono(22, 700); g.fillStyle = R.fg; g.globalAlpha = .85; g.fillText(b ? '1× /minggu' : 'ATM sendiri', 590 + (b ? 120 : 90), y + 70); g.restore(); }
+    if (t > T.res[i]) mt(t, T.res[i], yb + '/thn', 590, y + 150, 30, R.fg, { mono: true, w: 800, ls: '0px' });
   });
-  counter(t, t0 + .3, t0 + .8, 0, 1066000, 50, 1160, 76, L.fg); counter(t, T.after182, T.after182 + .5, 0, 182000, 590, 1160, 76, R.fg);
-  g.save(); g.font = G.F.mono(22, 700); g.fillStyle = L.fg; g.fillText('/TAHUN', 50, 1200); g.fillStyle = R.fg; g.fillText('/TAHUN', 590, 1200); g.restore();
-  if (t > T.after182 + .5) { const p = E.oExp(seg(t, T.after182 + .5, T.after182 + .8)); G.rrect(g, 50, 1250, 980 * p, 150, 30, P.yellow.t[2]); }
-  mt(t, T.after182 + .6, 'HEMAT Rp884.000', 540, 1355, 96, '#231902', { align: 'center', fit: 940 });
+  counter(t, t0 + .3, t0 + .8, 0, 1066000, 50, 1210, 70, L.fg); counter(t, T.after182, T.after182 + .5, 0, 182000, 590, 1210, 70, R.fg);
+  g.save(); g.font = G.F.mono(22, 700); g.fillStyle = L.fg; g.fillText('TOTAL /TAHUN', 50, 1250); if (t > T.after182) { g.fillStyle = R.fg; g.fillText('TOTAL /TAHUN', 590, 1250); } g.restore();
+  if (t > T.hemat) { const p = E.oExp(seg(t, T.hemat, T.hemat + .3)); G.rrect(g, 50, 1290, 980 * p, 150, 30, P.yellow.t[2]); }
+  mt(t, T.hemat + .1, 'HEMAT Rp884.000', 540, 1395, 92, '#231902', { align: 'center', fit: 940 });
 }
 function sFormula(t) {
   const C = P.navy, t0 = T.c[8]; background(t, 'navy', t < t0 + BEAT * 2, 40);
   g.fillStyle = 'rgba(19,37,74,.55)'; g.fillRect(0, 0, W, H);
   mt(t, t0 + .05, 'RUMUS', 70, 420, 60, P.yellow.t[3], { mono: true, w: 800, ls: '8px' });
-  mt(t, wAt('l11', 'biaya') - .1, 'BIAYA', 70, 640, 220, C.fg, { fit: 940 });
-  mt(t, wAt('l11', 'kali berapa') - .1, '× KALI', 70, 840, 180, C.fg, { fit: 940 });
-  mt(t, wAt('l11', 'kali berapa') + .1, 'SEMINGGU', 70, 1000, 150, C.fg, { fit: 940 });
-  mt(t, wAt('l11', 'lima puluh') - .15, '× 52', 70, 1250, 240, P.yellow.t[2], { fit: 940 });
+  mt(t, wAt('l14', 'biaya') - .1, 'BIAYA SEKALI', 70, 620, 150, C.fg, { fit: 940 });
+  mt(t, wAt('l14', 'dikali berapa') - .1, '× KALI', 70, 810, 160, C.fg, { fit: 940 });
+  mt(t, wAt('l14', 'dikali berapa') + .1, 'SEMINGGU', 70, 960, 140, C.fg, { fit: 940 });
+  mt(t, wAt('l14', 'dikali lima') - .15, '× 52', 70, 1210, 230, P.yellow.t[2], { fit: 940 });
 }
 function sOutro(t) {
   const t0 = T.c[9]; background(t, 'ink', false, 50);
   // tiles collapsing to one point → the end card
   const col = E.i3(seg(t, t0, t0 + .5)); if (col < 1) for (let i = 0; i < 12; i++) { const x = 90 + (i % 4) * 240, y = 400 + Math.floor(i / 4) * 300; G.rrect(g, lerp(x, 520, col), lerp(y, 860, col), 200 * (1 - col) + 40 * col, 260 * (1 - col) + 40 * col, 20, [P.teal.t[2], P.violet.t[2], P.coral.t[2]][i % 3]); }
   mt(t, t0 + .3, 'SIMPAN.', 70, 520, 190, G.CREAM, { fit: 940 });
-  mt(t, wAt('l12', 'tulis') - .1, 'PALING SERING', 70, 680, 76, G.CREAM, { fit: 940 });
-  mt(t, wAt('l12', 'tulis') + .05, 'NOMOR BERAPA?', 70, 770, 76, G.CREAM, { fit: 940 });
-  ['1', '2', '3'].forEach((s, i) => { const ti = wAt('l12', 'nomor') - .2 + i * BEAT / 2; if (t < ti) return; const k = E.oBack(seg(t, ti, ti + .25), 2); G.disc(g, 140 + i * 170, 880, 62 * k, [P.teal.t[2], P.violet.t[2], P.coral.t[2]][i]); g.save(); g.font = G.F.en(900, 70); g.fillStyle = G.CREAM; g.textAlign = 'center'; g.fillText(s, 140 + i * 170, 905); g.restore(); });
-  const ts = VO.l13.t0 - .1;
+  mt(t, wAt('l15', 'tulis') - .1, 'PALING SERING', 70, 680, 76, G.CREAM, { fit: 940 });
+  mt(t, wAt('l15', 'tulis') + .05, 'NOMOR BERAPA?', 70, 770, 76, G.CREAM, { fit: 940 });
+  ['1', '2', '3'].forEach((s, i) => { const ti = wAt('l15', 'nomor') - .2 + i * BEAT / 2; if (t < ti) return; const k = E.oBack(seg(t, ti, ti + .25), 2); G.disc(g, 140 + i * 170, 880, 62 * k, [P.teal.t[2], P.violet.t[2], P.coral.t[2]][i]); g.save(); g.font = G.F.en(900, 70); g.fillStyle = G.CREAM; g.textAlign = 'center'; g.fillText(s, 140 + i * 170, 905); g.restore(); });
+  const ts = VO.l16.t0 - .1;
   mt(t, ts, 'KIRIM KE', 70, 1090, 90, G.CREAM, { fit: 940 });
   if (t >= ts + .15) { const p = E.oExp(seg(t, ts + .15, ts + .35)); g.save(); g.font = G.F.en(900, 160); const m = g.measureText('@teman').width; g.restore(); G.rrect(g, 60, 1120, (m + 40) * p, 170, 24, P.ink.accent); }
   mt(t, ts + .2, '@teman', 80, 1260, 160, '#231902', { dur: .25 });
@@ -225,26 +236,31 @@ function drawScene(k, t) {
 export async function load(ctx) {
   g = ctx; TL = await (await fetch('timeline.json')).json(); for (const v of TL.voice) VO[v.id] = v; CUES = TL.cues; buildCueLines();
   T.slam = .45;
-  T.c = [0, VO.l02.t0 - .15, VO.l03.t0 - .15, VO.l04.t0 - .2, VO.l06.t0 - .2, VO.l07.t0 - .2, VO.l09.t0 - .45, VO.l10.t0 - .2, VO.l11.t0 - .2, VO.l12.t0 - .2].map((c, i) => i ? qb(c) : 0);
+  T.c = [0, VO.l02.t0 - .15, VO.l03.t0 - .15, VO.l04.t0 - .2, VO.l06.t0 - .2, VO.l08.t0 - .2, VO.l10.t0 - .3, VO.l12.t0 - .2, VO.l14.t0 - .2, VO.l15.t0 - .2].map((c, i) => i ? qb(c) : 0);
   T.sly = wAt('l03', 'Yang') - .2;
   T.ch = [
-    { hk: 'teal', t1: 'TRANSFER', t2: 'BEDA BANK', rate: qb(wAt('l04', 'Dua ribu') - .1), rateTxt: 'Rp2.500 × 4 / MINGGU', days: [0, 2, 3, 5], year: qb(VO.l05.t0 - .05), total: 520000, hero: heroTransfer },
-    { hk: 'violet', t1: 'TOP UP', t2: 'DOMPET DIGITAL', rate: qb(wAt('l06', 'Seribu') - .1), rateTxt: 'Rp1.000 × 3 / MINGGU', days: [1, 3, 5], year: qb(wAt('l06', 'Setahun') - .05), total: 156000, hero: heroTopup },
-    { hk: 'coral', t1: 'TARIK TUNAI', t2: 'DI ATM BANK LAIN', rate: qb(wAt('l07', 'Tujuh ribu') - .1), rateTxt: 'Rp7.500 × 1 / MINGGU', days: [4], year: qb(VO.l08.t0 - .05), total: 390000, hero: heroAtm, sneak: wAt('l07', 'Nggak kerasa') - .1 },
+    { hk: 'teal', t1: 'TRANSFER', t2: 'BEDA BANK', once: wAt('l04', 'Biayanya'), onceTxt: 'Rp2.500 SEKALI KIRIM', week: wAt('l04', 'Seminggu'), weekTxt: '4 × Rp2.500', perWeek: 10000, days: [0, 2, 3, 5], year: VO.l05.t0 - .1, yearTxt: 'Rp10.000 × 52 MINGGU', res: wAt('l05', 'lima ratus'), total: 520000, hero: heroTransfer },
+    { hk: 'violet', t1: 'TOP UP', t2: 'DOMPET DIGITAL', once: wAt('l06', 'Biayanya'), onceTxt: 'Rp1.000 SEKALI TOP UP', week: wAt('l06', 'Seminggu'), weekTxt: '3 × Rp1.000', perWeek: 3000, days: [1, 3, 5], year: VO.l07.t0 - .1, yearTxt: 'Rp3.000 × 52 MINGGU', res: wAt('l07', 'seratus'), total: 156000, hero: heroTopup },
+    { hk: 'coral', t1: 'TARIK TUNAI', t2: 'DI ATM BANK LAIN', once: wAt('l08', 'Biayanya'), onceTxt: 'Rp7.500 SEKALI TARIK', week: VO.l09.t0 - .1, weekTxt: '1 × Rp7.500', perWeek: 7500, days: [4], year: wAt('l09', 'tujuh ribu') - .1, yearTxt: 'Rp7.500 × 52 MINGGU', res: wAt('l09', 'tiga ratus'), total: 390000, hero: heroAtm },
   ];
-  T.ch[2].sneak = wAt('l07', 'Nggak kerasa') - .1;
-  T.slamT = qb(VO.l09.t0 + .05); T.after182 = qb(wAt('l10', 'Biayanya') - .1);
+  T.ch.forEach(c => { c.rate = c.once; });
+  T.ch[2].sneak = wAt('l08', 'Nggak kerasa') - .1;
+  T.add = [wAt('l10', 'Lima ratus') - .1, wAt('l10', 'tambah seratus') - .1, wAt('l10', 'tambah tiga') - .1];
+  T.slamT = qb(wAt('l10', 'Totalnya') + .1); T.habis = VO.l11.t0;
+  T.how = [wAt('l12', 'gabung'), wAt('l12', 'top up'), wAt('l12', 'tarik')];
+  T.res = [wAt('l13', 'transfer'), wAt('l13', 'top up'), wAt('l13', 'tarik')];
+  T.after182 = wAt('l13', 'Total') - .1; T.hemat = wAt('l13', 'Hemat') - .1;
   T.found = [T.c[3], T.c[4], T.c[5]];
   const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
   ev(0, 'hit'); ev(T.slam, 'slam'); for (let i = 0; i < 6; i++) ev((i + 1) * BEAT * .5, 'coin', { i });
   T.c.slice(1).forEach((c, i) => ev(c, 'wipe', { i }));
-  ev(wAt('l02', 'lalu') - .1, 'slam');
+  ev(wAt('l02', 'baru') - .1, 'slam');
   [0, 1, 2].forEach(i => ev(T.c[2] + .25 + i * BEAT, 'pok', { i })); ev(T.sly, 'sting');
-  T.ch.forEach((c, n) => { c.days.forEach((d, i) => ev(c.rate + .3 + i * BEAT, 'coin', { i: n * 4 + i })); ev(c.year - .3, 'riser'); ev(c.year + .6, 'land', { n }); });
-  ev(T.ch[2].rate, 'card'); ev(T.ch[2].rate + .5, 'cash');
+  T.ch.forEach((c, n) => { c.days.forEach((d, i) => ev(c.week + .2 + i * BEAT, 'coin', { i: n * 4 + i })); ev(c.once, 'pok', { i: n }); ev(c.res - .3, 'riser'); ev(c.res + .6, 'land', { n }); });
+  ev(T.ch[2].once, 'card'); ev(T.ch[2].once + .5, 'cash'); T.add.forEach((a, i) => ev(a, 'pok', { i }));
   ev(T.slamT - BEAT / 2, 'cue', { name: 'silence' }); ev(T.slamT + .9, 'boom'); ev(T.slamT + .9, 'cue', { name: 'back' });
-  ev(T.after182 + .5, 'land', { n: 3 }); ev(T.after182 + .6, 'ding');
-  ev(wAt('l11', 'lima puluh') - .15, 'slam'); ev(VO.l13.t0 + .1, 'pok', { i: 3 });
+  T.how.forEach((a, i) => ev(a, 'coin', { i: 20 + i })); T.res.forEach((a, i) => ev(a, 'pok', { i })); ev(T.after182 + .5, 'land', { n: 3 }); ev(T.hemat, 'ding');
+  ev(wAt('l14', 'dikali lima') - .15, 'slam'); ev(VO.l16.t0 + .1, 'pok', { i: 3 });
   ev(T.c[6], 'cue', { name: 'total' }); ev(T.c[7], 'cue', { name: 'after' }); ev(T.c[9], 'cue', { name: 'outro' });
   EV.sort((a, b) => a.t - b.t);
 }
