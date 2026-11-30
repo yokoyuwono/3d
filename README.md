@@ -39,6 +39,37 @@ Episode diputar langsung di browser (Three.js), jam animasinya mengikuti soundtr
 `tools/audiokit.py`. Membuat ulang audio Ep1: `node tools/render.mjs --page ep1.html --events build/ep1_events.json`
 lalu `python3 episodes/ep1/audio.py`. Render ke MP4 nanti: `node tools/render.mjs --page ep1.html --from 0 --to 163 --out build/ep1.mp4`.
 
+## Image Tools (`imagetools/`)
+
+Alat gambar di browser untuk kebutuhan studio: **AI upscale**, potong/ubah ukuran untuk Shorts dan thumbnail,
+perbaikan warna, dan kompres/konversi. Semua jalan di perangkat sendiri (tidak ada upload).
+
+```bash
+python3 imagetools/serve.py      # lalu buka http://localhost:8765/
+```
+
+| Alat | Isi |
+|---|---|
+| Upscale | Real-ESRGAN (model yang sama dengan Upscayl). **Photo** (x4plus, kualitas terbaik untuk foto/render 3D/frame video), **Art and text** (x4plus-anime, ilustrasi dan teks), **Fast** (general, ±15× lebih cepat). 2×/3×/4× atau lebar tertentu (di atas 4× dijalankan dua kali). Jalan di GPU lewat WebGPU, kalau tidak ada pakai CPU (WASM). Gambar dipotong per ubin dengan konteks 16–24 px, jadi sambungan tidak terlihat. Slider "Keep original grain" mencampur sedikit hasil Lanczos supaya tidak terlalu "plastik". |
+| Resize | Preset 1080×1920 (Shorts/Reels/TikTok), 1280×720 (thumbnail YouTube), Full HD, 4K, 1:1, 4:5, atau custom. Mode: potong (geser bingkai di gambar), blur fill, isi warna, stretch. Resampling Lanczos3. Memberi peringatan kalau gambar akan diperbesar dan menawarkan upscale AI dulu. Putar dan balik. |
+| Enhance | Auto fix (levels per kanal, koreksi cast warna, exposure yang tidak membakar highlight), lalu exposure, kontras, highlights, shadows, warmth, tint, vibrance, saturasi, sharpen (unsharp mask pada luminans). |
+| Export | JPEG, WebP, PNG, AVIF (kalau browser bisa), kualitas, **batas ukuran file** (mis. 2 MB untuk thumbnail; kualitas dicari otomatis), metadata kamera/GPS dibuang. Download atau Copy. |
+
+Undo/redo (Ctrl+Z / Ctrl+Shift+Z), slider before/after (C), zoom 1:1, buka lewat drag-drop atau tempel (Ctrl+V).
+
+Versi baris perintah dengan model dan pembagian ubin yang sama (hasilnya identik ±2 level dengan versi browser):
+
+```bash
+pip install onnxruntime numpy pillow
+python3 tools/imagetools.py upscale in.jpg -o out.png --model photo --scale 4
+python3 tools/imagetools.py fit in.png -o short.jpg --size 1080x1920 --mode blur
+python3 tools/imagetools.py fit in.png -o thumb.jpg --size 1280x720 --max-kb 2000
+```
+
+Model ONNX di `imagetools/models/` dikonversi dari rilis ncnn resmi Real-ESRGAN (BSD-3-Clause) oleh
+`tools/ncnn2onnx.py`; bobotnya float16 (selisih dengan ncnn < 0,00001). Waktu per megapiksel masukan di CPU 4 inti: CLI Fast ±16 dtk,
+Photo ±200 dtk; browser tanpa GPU kira-kira 4× lebih lambat, dengan WebGPU jauh lebih cepat. Batas keluaran 64 MP.
+
 ## Alur 7 bab
 
 | Waktu | Bab | Visual | Inti penjelasan |
