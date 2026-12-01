@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji gaya: animasi 3D hangat (karakter orisinal)</title>
+<script>
+  {
+    const local = /^(localhost|127\.)/.test(location.hostname);
+    const base = local ? './node_modules/three/' : 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+    const im = document.createElement('script'); im.type = 'importmap';
+    im.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+    document.currentScript.after(im);
+  }
+</script>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  #cap { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font: 800 64px Inter, system-ui, sans-serif; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+<div id="cap">Kamu jadi raja.</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+// warm late-afternoon sky
+const sky = document.createElement('canvas'); sky.width = 256; sky.height = 1024;
+{ const g = sky.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#3d6fb8'); gr.addColorStop(0.55, '#8fb6dc'); gr.addColorStop(0.85, '#f3d6b0'); gr.addColorStop(1, '#f6c89a'); g.fillStyle = gr; g.fillRect(0, 0, 256, 1024);
+  for (let i = 0; i < 18; i++) { const x = (i * 71) % 256, y = 180 + (i * 61) % 380, r = 30 + (i % 4) * 14; const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,250,240,0.9)'); c.addColorStop(1, 'rgba(255,250,240,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, 2 * r, 2 * r); } }
+const skyT = new THREE.CanvasTexture(sky); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
+scene.fog = new THREE.Fog(0xe8d6c0, 25, 80);
+
+// three-point lighting: warm key, cool fill, bright rim
+const key = new THREE.DirectionalLight(0xffd8a8, 3.2); key.position.set(-7, 10, 9); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); key.shadow.radius = 8; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+const fill = new THREE.DirectionalLight(0x9ec4ff, 0.9); fill.position.set(8, 4, 6);
+const rim = new THREE.DirectionalLight(0xfff0d8, 3.0); rim.position.set(3, 7, -10);
+scene.add(key, fill, rim, new THREE.HemisphereLight(0xcfe2ff, 0x8a6a48, 0.6));
+
+const smooth = (geo) => { const g = mergeVertices(geo); g.computeVertexNormals(); return g; };
+const phys = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.6, ...o });
+const add = (mesh, x, y, z, parent = scene) => { mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh; };
+const SKIN = phys(0xd99a72, { roughness: 0.48, sheen: 0.6, sheenColor: new THREE.Color(0xff8a70), sheenRoughness: 0.6, clearcoat: 0.08 });
+
+// ground & set
+add(new THREE.Mesh(new THREE.CircleGeometry(60, 64), phys(0x6f9a46, { roughness: 1 })), 0, 0, 0).rotation.x = -Math.PI / 2;
+const stone = add(new THREE.Mesh(new THREE.CylinderGeometry(7, 7.2, 0.18, 48), phys(0xd9cbb4, { roughness: 0.9 })), 0, 0.09, -1);
+const blades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.03, 0.4, 3), phys(0x5f9a34, { roughness: 1 }), 12000);
+{ const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); for (let i = 0; i < 12000; i++) { const a = Math.random() * Math.PI * 2, r = 7.3 + Math.random() * 16; e.set((Math.random() - 0.5) * 0.4, 0, (Math.random() - 0.5) * 0.4); q.setFromEuler(e); m.compose(new THREE.Vector3(Math.cos(a) * r, 0.18, Math.sin(a) * r), q, new THREE.Vector3(1, 0.6 + Math.random() * 0.8, 1)); blades.setMatrixAt(i, m); } blades.receiveShadow = true; scene.add(blades); }
+// castle facade with rounded towers
+const plaster = phys(0xc8805c, { roughness: 0.85 });
+add(new THREE.Mesh(new THREE.BoxGeometry(20, 7, 1.4), plaster), 0, 3.5, -9);
+for (let i = -9.5; i <= 9.5; i += 1.6) add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 1.4), plaster), i, 7.45, -9);
+for (const x of [-8.5, 8.5]) { add(new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 12, 32), phys(0xd08a64, { roughness: 0.85 })), x, 6, -9); add(new THREE.Mesh(new THREE.ConeGeometry(2.15, 3.8, 32), phys(0x34508f, { roughness: 0.45, clearcoat: 0.3 })), x, 13.9, -9); }
+add(new THREE.Mesh(new THREE.BoxGeometry(3.8, 4.4, 0.3), phys(0x6a4428, { roughness: 0.7 })), 0, 2.2, -8.2);
+// trees
+const leafC = [0x4f8a32, 0x6a9a36, 0xa88a3a];
+for (const [x, z, s] of [[-13, -12, 1.3], [-5, -13, 1], [5, -13, 1.1], [13, -12, 1.3], [-17, -5, 1.2], [17, -4, 1.2]]) {
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.25 * s, 0.38 * s, 3 * s, 12), phys(0x5a3e28)), x, 1.5 * s, z);
+  for (let i = 0; i < 7; i++) add(new THREE.Mesh(smooth(new THREE.IcosahedronGeometry(1.45 * s, 3)), phys(leafC[i % 3], { roughness: 0.9, sheen: 0.4, sheenColor: new THREE.Color(0xd8f0a0) })), x + Math.cos(i * 1.3) * 1.3 * s, (3.6 + (i % 3) * 0.7) * s, z + Math.sin(i * 1.9) * 1.1 * s);
+}
+
+// ---- an original stylised character: the "king" of the satire
+function irisTex(c1, c2) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256);
+  const gr = g.createRadialGradient(128, 128, 20, 128, 128, 110); gr.addColorStop(0, c1); gr.addColorStop(0.75, c2); gr.addColorStop(0.92, '#1a0e06'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 110, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,230,180,0.25)'; g.lineWidth = 3; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.cos(a) * 45, 128 + Math.sin(a) * 45); g.lineTo(128 + Math.cos(a) * 95, 128 + Math.sin(a) * 95); g.stroke(); }
+  g.fillStyle = '#050302'; g.beginPath(); g.arc(128, 128, 42, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.95)'; g.beginPath(); g.arc(150, 100, 16, 0, 7); g.fill(); g.beginPath(); g.arc(104, 150, 6, 0, 7); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function eye(parent, x, mood) {
+  const g = new THREE.Group(); g.position.set(x, 0.12, 0.6); g.rotation.y = x * 0.9; parent.add(g);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.25, 48, 32), new THREE.MeshPhysicalMaterial({ color: 0xfbf8f2, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03 })), 0, 0, 0, g);
+  const iris = add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 40, 24), new THREE.MeshPhysicalMaterial({ color: 0x8a5222, roughness: 0.25, clearcoat: 1 })), 0.01, -0.01, 0.19, g); iris.scale.z = 0.42;
+  const pupil = add(new THREE.Mesh(new THREE.SphereGeometry(0.075, 32, 20), new THREE.MeshPhysicalMaterial({ color: 0x080404, roughness: 0.1, clearcoat: 1 })), 0.012, -0.012, 0.235, g); pupil.scale.z = 0.35;
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })), 0.05, 0.035, 0.255, g);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })), -0.03, -0.05, 0.255, g);
+  const lid = add(new THREE.Mesh(new THREE.SphereGeometry(0.262, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), SKIN), 0, 0, 0, g); lid.rotation.x = mood;
+  return g;
+}
+function king() {
+  const root = new THREE.Group();
+  const suit = phys(0x2d3040, { roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0x8a90b0), sheenRoughness: 0.4 });
+  const velvet = phys(0x9a1c28, { roughness: 0.5, sheen: 1, sheenColor: new THREE.Color(0xff6a6a), sheenRoughness: 0.35 });
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xe8b84a, metalness: 1, roughness: 0.22, clearcoat: 0.5 });
+  // pear-shaped torso (lathe) and stubby legs
+  const prof = []; for (let i = 0; i <= 20; i++) { const y = i / 20; prof.push(new THREE.Vector2(0.15 + 0.72 * Math.sin(Math.PI * (0.18 + 0.62 * y)) * (1.08 - 0.45 * y), y * 1.9)); }
+  add(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), suit), 0, 0.75, 0, root);
+  add(new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.75, 24, 1, true), phys(0xe6c060, { roughness: 0.6 })), 0, 2.25, 0.36, root).rotation.x = Math.PI + 0.25;
+  const tie = add(new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.6, 12), phys(0x47619a, { roughness: 0.4, clearcoat: 0.4 })), 0, 2.05, 0.6, root); tie.rotation.x = Math.PI + 0.15;
+  const cape = add(new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.25, 2.4, 40, 4, true, Math.PI * 0.6, Math.PI * 0.8), velvet), 0, 1.55, -0.05, root); cape.material.side = THREE.DoubleSide;
+  add(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.12, 16, 40), phys(0xf4efe6, { roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0xffffff) })), 0, 2.6, 0, root).rotation.x = Math.PI / 2;
+  for (const x of [-0.28, 0.28]) { add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.55, 8, 20), suit), x, 0.45, 0, root); add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), phys(0x2a1a12, { roughness: 0.3, clearcoat: 0.8 })), x, 0.1, 0.12, root).scale.set(1, 0.6, 1.5); }
+  // arms with mitten hands (one hand on the hip, one raised)
+  for (const s of [-1, 1]) {
+    const arm = new THREE.Group(); arm.position.set(s * 0.72, 2.25, 0); root.add(arm);
+    add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.85, 8, 20), suit), 0, -0.5, 0, arm);
+    const hand = add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.19, 24, 16)), SKIN), 0, -1.05, 0.05, arm); hand.scale.set(1, 1.15, 0.85);
+    add(new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.12, 6, 12), SKIN), s * -0.13, -0.98, 0.1, arm).rotation.z = s * 0.8;
+    arm.rotation.z = s > 0 ? 2.3 : 0.55; arm.rotation.x = s > 0 ? -0.2 : 0;
+  }
+  // head: egg with chin, cheeks, ears
+  const head = new THREE.Group(); head.position.y = 3.35; root.add(head);
+  const skull = add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.8, 64, 48)), SKIN), 0, 0, 0, head); skull.scale.set(1, 1.08, 0.96);
+  add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.62, 48, 32)), SKIN), 0, -0.3, 0.12, head).scale.set(1.12, 0.9, 0.95);
+  for (const s of [-1, 1]) { add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.2, 32, 24)), phys(0xe8907a, { roughness: 0.5, sheen: 0.8, sheenColor: new THREE.Color(0xff9a8a) })), s * 0.48, -0.22, 0.52, head).scale.set(1, 0.8, 0.6); add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.17, 24, 16)), SKIN), s * 0.8, -0.02, 0, head).scale.set(0.5, 1, 0.8); }
+  eye(head, -0.26, -1.05); eye(head, 0.26, -0.8);
+  // thick brows (raised on one side = scheming)
+  for (const s of [-1, 1]) { const b = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.2, 8, 16), phys(0x1e130e, { roughness: 0.9 })), s * 0.27, s > 0 ? 0.48 : 0.43, 0.72, head); b.rotation.z = Math.PI / 2 + (s > 0 ? -0.35 : -0.12); b.rotation.y = s * 0.35; }
+  // nose, moustache, smirk with teeth
+  add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.17, 32, 24)), phys(0xd48c66, { roughness: 0.45, sheen: 0.6, sheenColor: new THREE.Color(0xff9070) })), 0, -0.1, 0.86, head).scale.set(1.1, 0.95, 1);
+  for (const s of [-1, 1]) { const m = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.36, 10, 20), phys(0x1e130e, { roughness: 0.9, sheen: 0.6, sheenColor: new THREE.Color(0x604030) })), s * 0.22, -0.28, 0.8, head); m.rotation.z = s * 1.05; m.rotation.y = s * -0.45; }
+  const mouth = add(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 16, 40, Math.PI * 0.6), phys(0x6a1820, { roughness: 0.4 })), 0.05, -0.36, 0.78, head); mouth.rotation.z = Math.PI * 1.2 + 0.18; mouth.scale.y = 0.75;
+  // hair tuft and crown with gems
+  add(new THREE.Mesh(smooth(new THREE.SphereGeometry(0.82, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.38)), phys(0x22160f, { roughness: 0.7, sheen: 0.6, sheenColor: new THREE.Color(0x7a5a40) })), 0, 0.08, -0.03, head).scale.set(1, 1.08, 0.97);
+  const crown = new THREE.Group(); crown.position.y = 0.78; crown.rotation.z = 0.12; head.add(crown);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.6, 0.26, 48, 1, true), gold), 0, 0, 0, crown).material.side = THREE.DoubleSide;
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; add(new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 16), gold), Math.cos(a) * 0.57, 0.28, Math.sin(a) * 0.57, crown); add(new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 12), new THREE.MeshPhysicalMaterial({ color: [0xd8202a, 0x2a6ad8, 0x20c060][i % 3], roughness: 0.05, transmission: 0.3, clearcoat: 1 })), Math.cos(a) * 0.6, 0.02, Math.sin(a) * 0.6, crown); add(new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 10), gold), Math.cos(a) * 0.57, 0.47, Math.sin(a) * 0.57, crown); }
+  root.userData = { head };
+  return root;
+}
+const k = king(); k.position.set(0, 0.18, 0.6); k.rotation.y = -0.25; scene.add(k);
+// a coin pile glinting next to him (satire prop)
+const coinM = new THREE.MeshPhysicalMaterial({ color: 0xe8b84a, metalness: 1, roughness: 0.25 });
+for (let i = 0; i < 160; i++) { const r = Math.random() * 1.1, a = Math.random() * 7; const h = 0.9 * (1 - r / 1.1); const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.03, 20), coinM), 2.3 + Math.cos(a) * r, 0.2 + Math.random() * h, 1.2 + Math.sin(a) * r); c.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3); }
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+const composer = new EffectComposer(renderer);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, W, H); gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1, scale: 1.2 }); composer.addPass(gtao);
+const bokeh = new BokehPass(scene, camera, { focus: 9, aperture: 0.0016, maxblur: 0.008 }); composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.6, 0.92));
+composer.addPass(new OutputPass());
+// gentle warm grade + vignette
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); c.rgb = pow(c.rgb, vec3(0.97)); c.rgb *= vec3(1.03, 1.0, 0.96); float v = smoothstep(0.95, 0.35, length(vUv - 0.5) * vec2(1.0, 0.8).x * 1.3); c.rgb *= mix(0.78, 1.0, v); gl_FragColor = c; }' }));
+
+window.renderAt = (t) => {
+  if (t < 2) { camera.position.set(3.4, 3.1, 10.5); camera.lookAt(0.4, 2.3, 0.4); bokeh.uniforms.focus.value = 10.2; }
+  else { camera.position.set(1.3, 3.7, 6.4); camera.lookAt(0.1, 3.45, 0.6); bokeh.uniforms.focus.value = 5.8; }
+  k.userData.head.rotation.set(-0.04, 0.12, 0.05 * Math.sin(t * 2));
+  composer.render();
+};
+window.DURATION = 4;
+renderAt(0);
+window.READY = true;
+</script>
+</body>
+</html>
