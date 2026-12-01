@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji gaya: karakter kartun clay</title>
+<script>
+  {
+    const local = /^(localhost|127\.)/.test(location.hostname);
+    const base = local ? './node_modules/three/' : 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+    const im = document.createElement('script'); im.type = 'importmap';
+    im.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+    document.currentScript.after(im);
+  }
+</script>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+  #cap { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font: 800 64px Inter, system-ui, sans-serif; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+<div id="cap">Kamu jadi raja.</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// sky with soft clouds
+const sky = document.createElement('canvas'); sky.width = 512; sky.height = 1024;
+{ const g = sky.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#2f5fa8'); gr.addColorStop(0.6, '#7fa8d8'); gr.addColorStop(1, '#cfe0ee'); g.fillStyle = gr; g.fillRect(0, 0, 512, 1024);
+  for (let i = 0; i < 26; i++) { const x = (i * 97) % 512, y = 120 + (i * 53) % 420, r = 40 + (i % 5) * 18; const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, 'rgba(255,255,255,0.95)'); c.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2); } }
+const skyT = new THREE.CanvasTexture(sky); skyT.colorSpace = THREE.SRGBColorSpace; scene.background = skyT;
+scene.fog = new THREE.Fog(0xc8d8e8, 30, 90);
+
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(-8, 14, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); sun.shadow.radius = 6; sun.shadow.bias = -0.0005;
+scene.add(sun, new THREE.HemisphereLight(0xbcd4ff, 0x6a5a40, 0.9));
+
+const std = (c, r = 0.75, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const add = (mesh, x, y, z, parent = scene) => { mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = true; parent.add(mesh); return mesh; };
+
+// ground: paving + grass
+add(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), std(0x5e8a3a, 1)), 0, 0, 0).rotation.x = -Math.PI / 2;
+const pav = add(new THREE.Mesh(new THREE.BoxGeometry(14, 0.06, 12), std(0xd8d2c6, 0.9)), 0, 0.03, -2);
+const blades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.035, 0.45, 3), std(0x4f8a2e, 1), 9000);
+{ const m = new THREE.Matrix4(); let n = 0; for (let i = 0; i < 9000; i++) { const x = (Math.random() - 0.5) * 40, z = 4 + Math.random() * 14; m.makeRotationZ((Math.random() - 0.5) * 0.5); m.setPosition(x, 0.2, z); blades.setMatrixAt(n++, m); } blades.castShadow = true; scene.add(blades); }
+
+// castle wall with towers and a gate + sign
+const brick = std(0xa8664a, 0.85);
+add(new THREE.Mesh(new THREE.BoxGeometry(22, 6, 1.2), brick), 0, 3, -7);
+for (let i = -10; i <= 10; i += 1.5) add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 1.2), brick), i, 6.4, -7);
+for (const x of [-9, 9]) {
+  add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 11, 24), std(0xb87656, 0.85)), x, 5.5, -7);
+  add(new THREE.Mesh(new THREE.ConeGeometry(2.0, 3.4, 24), std(0x3c4f8a, 0.6)), x, 12.7, -7);
+}
+const gate = add(new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 1.4, 32, 1, false, 0, Math.PI), std(0x4c5f9a, 0.6)), 0, 3.2, -6.4); gate.rotation.z = Math.PI / 2; gate.rotation.y = Math.PI / 2;
+add(new THREE.Mesh(new THREE.BoxGeometry(3.6, 3.4, 0.2), std(0x6f4a30, 0.8)), 0, 1.7, -6.3);
+const sg = document.createElement('canvas'); sg.width = 512; sg.height = 192; { const g = sg.getContext('2d'); g.fillStyle = '#2a1e16'; g.fillRect(0, 0, 512, 192); g.fillStyle = '#e8d8b8'; g.fillRect(10, 10, 492, 172); g.fillStyle = '#2a1e16'; g.font = '900 30px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('KERAJAAN', 256, 60); g.font = '900 78px Inter, sans-serif'; g.fillText('ANDAI', 256, 150); }
+const st = new THREE.CanvasTexture(sg); st.colorSpace = THREE.SRGBColorSpace;
+add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.3, 0.15), new THREE.MeshStandardMaterial({ map: st, roughness: 0.8 })), 0, 5.4, -6.25);
+
+// trees: clustered blobs
+const leaf = [0x3f7a2a, 0x5a8a2e, 0x8a7a2e];
+for (const [x, z, s] of [[-14, -10, 1.3], [-6, -11, 1], [6, -11, 1.1], [14, -10, 1.3], [-18, -4, 1.2], [18, -3, 1.2]]) {
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.25 * s, 0.35 * s, 3 * s, 10), std(0x5a3e28)), x, 1.5 * s, z);
+  for (let i = 0; i < 6; i++) add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 * s, 2), std(leaf[i % 3], 0.95)), x + Math.cos(i) * 1.3 * s, (3.4 + (i % 3) * 0.7) * s, z + Math.sin(i * 1.7) * 1.1 * s);
+}
+
+// the cartoon king: big head, googly eyes, moustache, crown, suit and cape
+function king() {
+  const g = new THREE.Group();
+  const skin = std(0xc9895f, 0.55), suit = std(0x2b2e36, 0.6), shirt = std(0xd9b24a, 0.6);
+  add(new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 1.1, 8, 24), suit), 0, 1.75, 0, g);
+  const cape = add(new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.05, 2.2, 24, 1, true, Math.PI * 0.55, Math.PI * 0.9), std(0x8a1a22, 0.5)), 0, 1.5, -0.05, g); cape.material.side = THREE.DoubleSide;
+  add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, 0.05), shirt), 0, 2.2, 0.58, g);
+  const tie = add(new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.55, 0.06), std(0x5a6a9a, 0.5)), 0, 2.1, 0.62, g);
+  for (const x of [-0.25, 0.25]) add(new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.75, 6, 12), suit), x, 0.45, 0, g);
+  for (const s of [-1, 1]) { const a = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.85, 6, 12), suit), s * 0.78, 1.85, 0, g); a.rotation.z = s * 0.35; add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), skin), s * 0.95, 1.3, 0.05, g); }
+  const head = new THREE.Group(); head.position.y = 3.25; g.add(head);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.78, 40, 30), skin), 0, 0, 0, head).scale.set(1, 1.08, 0.95);
+  for (const x of [-0.27, 0.27]) {
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 24), std(0xffffff, 0.25)), x, 0.18, 0.62, head);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), std(0x3a2414, 0.2)), x * 0.97, 0.16, 0.8, head);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), std(0x050505, 0.1)), x * 0.97, 0.16, 0.89, head);
+    add(new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), std(0xffffff, 0.1)), x * 0.97 + 0.03, 0.2, 0.93, head);
+  }
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 16), std(0xb8744c, 0.5)), 0, -0.08, 0.78, head);
+  for (const s of [-1, 1]) { const m = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.32, 6, 12), std(0x1a1210, 0.6)), s * 0.2, -0.28, 0.72, head); m.rotation.z = s * 1.2; }
+  const mouth = add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), std(0x7a1820, 0.5)), 0, -0.48, 0.62, head); mouth.scale.set(1.3, 0.5, 0.5);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), std(0x1a1412, 0.7)), 0, 0.12, -0.02, head);
+  // crown
+  const gold = std(0xd8a838, 0.3, 0.9);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.28, 32, 1, true), gold), 0, 0.82, 0, head).material.side = THREE.DoubleSide;
+  for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; const p = add(new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.38, 4), gold), Math.cos(a) * 0.58, 1.1, Math.sin(a) * 0.58, head); add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), std([0xd82a2a, 0x2a7ad8, 0x2ad86a][i % 3], 0.2)), Math.cos(a) * 0.6, 0.85, Math.sin(a) * 0.6, head); }
+  g.userData.head = head;
+  return g;
+}
+const k = king(); k.position.set(0.4, 0.06, 1.2); k.rotation.y = -0.15; scene.add(k);
+// a kid looking up at him
+function kid() {
+  const g = new THREE.Group(); const skin = std(0xb9805a, 0.55);
+  add(new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 0.55, 8, 20), std(0xe0b030, 0.7)), 0, 1.05, 0, g);
+  for (const x of [-0.16, 0.16]) add(new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.5, 6, 12), std(0x3a5a9a, 0.8)), x, 0.32, 0, g);
+  const h = new THREE.Group(); h.position.y = 1.85; g.add(h);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 24), skin), 0, 0, 0, h);
+  add(new THREE.Mesh(new THREE.SphereGeometry(0.52, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), std(0x1a1412, 0.7)), 0, 0.05, -0.02, h);
+  for (const x of [-0.17, 0.17]) { add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), std(0xffffff, 0.25)), x, 0.08, 0.4, h); add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), std(0x1a1008, 0.2)), x, 0.1, 0.51, h); }
+  h.rotation.x = -0.35;
+  return g;
+}
+const kd = kid(); kd.position.set(-1.9, 0.06, 2.4); kd.rotation.y = 0.9; scene.add(kd);
+// a table with plates (the free-meal thread of the reference)
+add(new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 1.1), std(0xc89a6a, 0.6)), 3.6, 1.0, -1.2);
+for (const x of [2.8, 3.6, 4.4]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.26, 0.05, 24), std(0xf4f4f0, 0.3)), x, 1.09, -1.2);
+
+const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 200);
+window.renderAt = (t) => {
+  if (t < 2) { camera.position.set(4.5, 3.2, 17); camera.lookAt(0, 3.4, -1); } else { camera.position.set(1.6, 3.4, 5.6); camera.lookAt(0.3, 3.1, 1.2); }
+  k.userData.head.rotation.z = 0.06 * Math.sin(t * 2);
+  renderer.render(scene, camera);
+};
+function lerp(a, b, k) { return a + (b - a) * Math.min(1, Math.max(0, k)); }
+window.DURATION = 4;
+renderAt(0);
+window.READY = true;
+</script>
+</body>
+</html>
