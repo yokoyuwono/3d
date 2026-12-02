@@ -1,0 +1,8 @@
+[
+ {"id": 1, "ch": 0, "start": 1.0, "ls": 1.0, "text": "Selamat! Kamu baru saja jadi raja."},
+ {"id": 2, "ch": 0, "gap": 0.5, "ls": 1.0, "text": "Rakyatmu setor pajak, sedikit demi sedikit, sampai menggunung."},
+ {"id": 3, "ch": 0, "gap": 0.5, "ls": 1.0, "text": "Lalu kamu umumkan program hebat. Makan gratis untuk anak sekolah!"},
+ {"id": 4, "ch": 0, "gap": 0.5, "ls": 1.0, "text": "Tapi di jalan menuju dapur, uangnya mulai bocor. Sedikit ke sini, sedikit ke sana."},
+ {"id": 5, "ch": 0, "gap": 0.5, "ls": 1.0, "text": "Dan di piring anak-anak, yang tersisa cuma, ini."},
+ {"id": 6, "ch": 0, "gap": 0.6, "ls": 1.0, "text": "Jadi, kamu mau jadi raja yang mana?"}
+]
