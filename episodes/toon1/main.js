@@ -141,5 +141,5 @@ const caption = captions($('cap'), CAPS, KEY);
 
 startPlayer({ renderAt, duration: DURATION, audioUrl: BASE + 'assets/soundtrack.mp3', chapters: [] });
 window.EVENTS = { duration: DURATION, end: END, shots: SHOTS.map((s) => s.t0), coins: [tBox, S(3)], crown: 0.9, leak: S(4), sad: S(5), question: S(6) };
-for (const t of [0.5, 2.5, 5, 7, 9, 12, 15, 18, 21, 22.5, 24]) renderAt(t);
+for (const t of [2.5, 15]) renderAt(t);
 renderAt(0);

@@ -28,7 +28,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, de
 page.on('console', (m) => console.log('[page]', m.text()));
 page.on('pageerror', (e) => { console.log('[pageerror]', e.message); process.exit(1); });
 await page.goto(`http://localhost:${port}/${args.page || 'index.html'}?render=1&scale=${scale}`);
-await page.waitForFunction(() => window.READY === true, null, { timeout: 180000 });
+await page.waitForFunction(() => window.READY === true, null, { timeout: +(process.env.READY_TIMEOUT || 900000) });
 
 async function frame(t) {
   await page.evaluate((t) => window.renderAt(t), t);
